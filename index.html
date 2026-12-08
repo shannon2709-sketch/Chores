@@ -342,8 +342,7 @@ groups:[
 {t:'Scrub + rinse stone shower',n:'Scrub walls and floor, rinse thoroughly, squeegee.'},
 {t:'Scrub + rinse tub + stone surround'},
 {t:'Scrub toilet - bowl, rim, seat, outside'},
-{t:'Sanitize high-touch points',n:'Door handles, light switches, faucet handles.'},
-{t:'Toss bathroom trash'}
+{t:'Sanitize high-touch points',n:'Door handles, light switches, faucet handles.'}
 ]},
 {name:'5 - Whole Home: Swiffer Duster Lap (top to bottom)',items:[
 {t:'Swiffer duster - entire home top to bottom',n:'Ceiling fans, shelves, figurines, crystals, candles, painting frames, lamps, TV stand, ledges, all decor. One pass covers everything.'},
@@ -360,10 +359,9 @@ groups:[
 {name:'7 - Garage: Switch Laundry',items:[
 {t:'Move laundry to dryer',n:'Start next load if needed.'}
 ]},
-{name:'8 - Whole Home: Floors (top to bottom)',items:[
+{name:'8 - Whole Home: Vacuum (top to bottom)',items:[
 {t:'Vacuum upstairs - master bedroom + rabbit areas'},
-{t:'Vacuum downstairs - all common areas'},
-{t:'Mop downstairs common areas'}
+{t:'Vacuum downstairs - all common areas'}
 ]},
 {name:'9 - Garage: Finish',items:[
 {t:'Sweep garage floor'},
@@ -752,6 +750,7 @@ try {
   const sv = JSON.parse(localStorage.getItem(STORE) || 'null');
   if (sv) {
     if (sv.checked) data.forEach(s => { if (sv.checked[s.id]) checked[s.id] = sv.checked[s.id]; });
+    data.forEach(s => Object.keys(checked[s.id]).forEach(k => { const p = k.split('-'), g = s.groups[+p[0]]; if (!g || !g.items[+p[1]]) delete checked[s.id][k]; }));
     if (sv.active && VIEWS.indexOf(sv.active) >= 0) active = sv.active;
   }
 } catch (e) {}
