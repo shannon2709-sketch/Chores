@@ -32,7 +32,7 @@
 html, body { height: 100%; overflow: hidden; background: var(--bg); }
 body { font-family: 'Nunito', ui-rounded, -apple-system, 'SF Pro Rounded', sans-serif; color: var(--ink); font-size: 16px; font-weight: 600; }
 button { font-family: inherit; }
-#app { display: flex; flex-direction: column; height: 100%; padding-top: var(--safe-top); }
+#app { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; padding-top: var(--safe-top); }
 
 #header { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px; flex-shrink: 0; overflow: hidden; }
 #header .title { flex: 1; min-width: 0; }
@@ -72,11 +72,11 @@ button { font-family: inherit; }
 #list-bottom { height: 12px; }
 
 #nav { flex-shrink: 0; background: var(--card); border-top: 2.5px solid var(--line); padding: 4px 6px var(--safe-bot); display: flex; }
-.nav-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 2px 8px; cursor: pointer; gap: 4px; border: none; background: none; border-radius: 16px; min-height: 56px; }
+.nav-tab { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 2px 8px; cursor: pointer; gap: 4px; border: none; background: none; border-radius: 16px; min-height: 56px; }
 .nav-tab:active { background: var(--soft); }
 .nav-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); opacity: 0.45; transition: all 0.2s; }
 .nav-tab.active .nav-dot { opacity: 1; transform: scale(1.3); }
-.nav-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.nav-label { font-size: 11px; white-space: nowrap; font-weight: 700; color: var(--muted); }
 .nav-tab.active .nav-label { color: var(--ink); font-weight: 900; }
 .nav-pct { font-size: 11px; font-weight: 700; color: var(--muted); }
 
@@ -162,9 +162,94 @@ button { font-family: inherit; }
 .earn-note { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- v2: today, bunnies tab, rewards ---- */
+[hidden] { display: none !important; }
+#nav { padding-left: 2px; padding-right: 2px; }
+.nav-tab { padding: 8px 0; gap: 3px; }
+.nav-pct { min-height: 13px; }
+#streak { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 4px 11px 4px 6px; background: #fff3c9; border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 800; }
+#streak svg, .t-art svg { width: 20px; height: 20px; display: block; }
+.chk.pop { animation: pop .42s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(.55); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.chore:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f4a6a6; outline-offset: 2px; }
+
+#toast { position: fixed; left: 50%; bottom: calc(var(--navh, 72px) + 12px); transform: translate(-50%, 16px); opacity: 0; z-index: 30; display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 24px); background: var(--ink); color: #fffaf6; border-radius: 999px; padding: 7px 7px 7px 16px; min-height: 46px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 0 rgba(90,55,38,.25); transition: opacity .25s, transform .25s; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.t-msg { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 8px; }
+.t-msg b { overflow: hidden; text-overflow: ellipsis; }
+.t-act { flex-shrink: 0; background: #f7d98d; color: var(--ink); border: 2px solid #fffaf6; border-radius: 999px; padding: 6px 14px; min-height: 36px; font-size: 14px; font-weight: 900; cursor: pointer; }
+
+.fx.conf { width: 8px; height: 12px; border-radius: 2px; border: 1.5px solid var(--line); animation: fall 2.8s ease-in forwards; }
+@keyframes fall { 0% { opacity: 0; transform: translate(-50%, 0) rotate(0); } 8% { opacity: 1; } 100% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px)), var(--fall, 600px)) rotate(600deg); } }
+
+#season { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.flake { position: absolute; top: -30px; opacity: .85; animation: drift linear infinite; }
+.flake svg { width: 100%; height: 100%; display: block; }
+.flake.summer { animation-name: twinkle-drift; }
+@keyframes drift { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+@keyframes twinkle-drift { 0% { transform: translate(0, 0); opacity: 0; } 20%, 80% { opacity: .9; } 100% { transform: translate(var(--dx), 110vh) rotate(var(--rot)); opacity: 0; } }
+
+.sheet h3 { font-size: 18px; font-weight: 900; margin: 18px 2px 10px; }
+#shop-happy { display: flex; align-items: center; gap: 10px; margin: -2px 2px 4px; font-size: 14px; }
+.owned { flex-shrink: 0; font-size: 13px; font-weight: 900; color: var(--muted); padding: 6px 12px; border: 2px dashed #c9b2a4; border-radius: 999px; }
+.acc-art { display: block; width: 52px; }
+.acc-art svg { width: 100% !important; height: auto !important; display: block; }
+
+#home { padding: 8px 16px 20px; display: grid; gap: 14px; }
+.home-head h2 { font-size: 24px; font-weight: 900; line-height: 1.15; }
+.home-head p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.pen { position: relative; height: 200px; border: 2.5px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 3px 0 var(--line); background: linear-gradient(#fff4ea 0 64%, #f1d9bf 64% 65.5%, #f6e2cb 65.5%); }
+.pen::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34.5%; background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(201,150,110,.25) 58px 60px); pointer-events: none; }
+.garland { position: absolute; left: 6%; right: 6%; top: 10px; height: 26px; background: radial-gradient(circle at 50% 30%, #f7b9b6 0 5px, transparent 6px) 0 6px / 34px 26px repeat-x, radial-gradient(circle at 50% 30%, #a8dedf 0 5px, transparent 6px) 17px 10px / 34px 26px repeat-x; border-top: 2px solid #d9bfae; border-radius: 0 0 50% 50% / 0 0 18px 18px; }
+.pen-house { position: absolute; left: 8px; bottom: 26px; width: 92px; }
+.pen-hay { position: absolute; right: 10px; bottom: 20px; width: 84px; }
+.pen-bowl { position: absolute; left: 46%; bottom: 12px; width: 40px; }
+.pen-ball { position: absolute; right: 30%; bottom: 14px; width: 18px; }
+.pen .bun { bottom: 10px; z-index: 2; }
+.card { background: var(--card); border: 2.5px solid var(--line); border-radius: 22px; box-shadow: 0 3px 0 var(--line); padding: 14px 16px 16px; min-width: 0; }
+.card h3 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+.small { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+.happy-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.happy-lbl { font-size: 17px; font-weight: 900; }
+.meter { display: block; height: 18px; background: #fff; border: 2.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+.meter.sm { height: 12px; width: 110px; flex-shrink: 0; border-width: 2px; }
+.meter i { display: block; height: 100%; border-radius: 999px; background: #f7a8ad; background-image: radial-gradient(circle at 50% 40%, rgba(255,255,255,.6) 0 2px, transparent 3px); background-size: 14px 100%; transition: width .5s ease; }
+.btn-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.pill.warm { background: #f7d98d; }
+.pill svg { width: 20px; height: 20px; }
+.pill:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line); }
+.streak-big { display: flex; align-items: center; gap: 8px; }
+.streak-big svg { width: 38px; height: 38px; }
+.streak-big b { font-size: 36px; font-weight: 900; line-height: 1; }
+.streak-big span { font-size: 16px; font-weight: 800; color: var(--muted); }
+.ward-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1.5px dashed #ecdcd0; }
+.ward-row:last-child { border-bottom: 0; }
+.wear-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.wear { min-height: 40px; min-width: 52px; padding: 4px 10px; border-radius: 999px; border: 2.5px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+.wear[aria-pressed="true"] { background: #a8dedf; box-shadow: inset 0 -3px 0 rgba(107,67,48,.2); }
+.stickers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 1; padding: 6px 2px; border-radius: 18px; background: #fff3c9; border: 2px solid var(--line); color: var(--ink); cursor: pointer; min-width: 0; }
+.stk-art { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.stk-art svg { width: 100% !important; height: 100% !important; }
+.stk-name { font-size: 10.5px; font-weight: 800; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.stk.locked { background: var(--soft); border-style: dashed; border-color: #c9b2a4; }
+.stk.locked .stk-art { filter: grayscale(1); opacity: .3; }
+.stk.locked .stk-name { color: #b09584; }
+.stk-count { grid-column: 1 / -1; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1.5px dashed #ecdcd0; font-size: 15px; font-weight: 700; }
+.sw { position: relative; flex-shrink: 0; width: 54px; height: 32px; border-radius: 999px; border: 2.5px solid var(--line); background: #efe3da; cursor: pointer; }
+.sw::after { content: ''; position: absolute; top: 2.5px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; border: 2px solid var(--line); transition: transform .2s; }
+.sw[aria-checked="true"] { background: #a8dedf; }
+.sw[aria-checked="true"]::after { transform: translateX(21px); }
+select, input[type="time"], textarea { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 2.5px solid var(--line); border-radius: 14px; padding: 8px 12px; min-height: 44px; }
+textarea { width: 100%; margin-top: 6px; resize: vertical; font-size: 14px; word-break: break-all; }
+.lbl { display: block; margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--muted); }
 </style>
 </head>
 <body>
+<div id="season" aria-hidden="true"></div>
 <div id="app">
   <div id="header">
     <div class="logo"><img src="icon.png" alt=""></div>
@@ -172,43 +257,51 @@ button { font-family: inherit; }
       <h1>Chores</h1>
       <p>Complete sequence · start to finish</p>
     </div>
-    <button id="coins" type="button" aria-label="Open the treat shop"><span class="coin-ic"></span><span id="coin-n">0</span><span class="shop-lbl">Shop</span></button>
+    <button id="coins" type="button" aria-label="Open the shop"><span class="coin-ic"></span><span id="coin-n">0</span><span class="shop-lbl">Shop</span></button>
   </div>
   <div id="scroll">
-    <div id="sec-header">
-      <div id="sec-info">
-        <div id="sec-title"></div>
-        <div id="sec-meta"></div>
+    <div id="sec-view">
+      <div id="sec-header">
+        <div id="sec-info">
+          <div id="sec-title"></div>
+          <div id="sec-meta"></div>
+          <div id="streak" hidden></div>
+        </div>
+        <button id="reset-btn" type="button">Reset</button>
       </div>
-      <button id="reset-btn" onclick="resetSection()">Reset</button>
+      <div id="callout"></div>
+      <div id="prog-wrap">
+        <div id="prog-labels"><span id="prog-text"></span><span id="prog-pct"></span></div>
+        <div id="prog-track"><div id="prog-bar"></div></div>
+      </div>
+      <div id="list"></div>
+      <div id="list-bottom"></div>
     </div>
-    <div id="callout"></div>
-    <div id="prog-wrap">
-      <div id="prog-labels"><span id="prog-text"></span><span id="prog-pct"></span></div>
-      <div id="prog-track"><div id="prog-bar"></div></div>
-    </div>
-    <div id="list"></div>
-    <div id="list-bottom"></div>
+    <div id="home" hidden></div>
   </div>
-  <div id="nav"></div>
+  <nav id="nav" aria-label="Routines"></nav>
 </div>
 <div id="bunny-layer" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="shop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shop-title">
     <div class="sheet-head">
       <div class="title">
-        <h2 id="shop-title">Treat shop</h2>
+        <h2 id="shop-title">Shop</h2>
         <p>Spoil Max &amp; Ruby with your chore coins</p>
       </div>
       <button id="shop-close" type="button" aria-label="Close shop">&times;</button>
     </div>
     <div class="bal"><span class="coin-ic"></span><span>You have <b id="bal-n">0</b> coins</span></div>
+    <div id="shop-happy"></div>
+    <h3>Treats</h3>
     <div id="treats"></div>
-    <p class="earn-note">Every chore you check off earns coins: Daily 1 · Weekly 2 · Monthly 3 · Seasonal 4 · Annual 5. The pricier the treat, the happier they get.</p>
+    <h3>Outfits</h3>
+    <div id="outfits"></div>
+    <p class="earn-note">Every chore earns coins: Daily 1 · Weekly 2 · Monthly 3 · Seasonal 4 · Annual 5. Finishing a whole routine adds a bonus. The pricier the treat, the happier they get.</p>
   </div>
 </div>
 <script>
-var COLORS = {green:'#f7b9b6',blue:'#a8dedf',yellow:'#f7d98d',orange:'#f6bf8a',brown:'#e9caa2',grey:'#e9caa2'};
 var data = [
 {id:'daily',label:'Daily',color:'green',title:'Daily Habits',meta:'10-15 min / every day',
 callout:'Same order every day - no decisions, just automatic. These habits keep the home from drifting between weekly resets.',
@@ -629,98 +722,64 @@ groups:[
 ]}
 ]}
 ];
-
-var STORE = 'homeRhythm.v1';
-var active = 'daily';
-var checked = {};
-data.forEach(function(s){ checked[s.id] = {}; });
-
-// Saved progress: checkmarks and last tab survive closing the app
-try {
-  var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-  if (saved) {
-    if (saved.checked) data.forEach(function(s){ if (saved.checked[s.id]) checked[s.id] = saved.checked[s.id]; });
-    if (saved.active && data.some(function(s){ return s.id === saved.active; })) active = saved.active;
-  }
-} catch(e) {}
-function save(){
-  try { localStorage.setItem(STORE, JSON.stringify({ checked: checked, active: active })); } catch(e) {}
-}
-
-function key(gi,ii){ return gi+'-'+ii; }
-function total(sec){ return sec.groups.reduce(function(t,g){ return t+g.items.length; },0); }
-function done(id){ return Object.values(checked[id]).filter(Boolean).length; }
-
-function render(){
-  var sec = data.find(function(s){ return s.id===active; });
-  var col = COLORS[sec.color];
-  var tot = total(sec);
-  var dn = done(active);
-  var pct = tot ? Math.round(dn/tot*100) : 0;
-
-  document.getElementById('sec-title').textContent = sec.title;
-  document.getElementById('sec-meta').textContent = sec.meta;
-
-  var ca = document.getElementById('callout');
-  if(sec.callout){ ca.textContent=sec.callout; ca.style.display='block'; ca.style.background=col+'55'; }
-  else { ca.style.display='none'; }
-
-  document.getElementById('prog-text').textContent = dn+' of '+tot+' done';
-  document.getElementById('prog-pct').textContent = pct+'%';
-  var bar = document.getElementById('prog-bar');
-  bar.style.width = pct+'%';
-  bar.style.background = col;
-
-  var nav = document.getElementById('nav');
-  nav.innerHTML = data.map(function(s){
-    var d2=done(s.id), t2=total(s), p2=t2?Math.round(d2/t2*100):0, isA=s.id===active, c=COLORS[s.color];
-    return '<button class="nav-tab'+(isA?' active':'')+'" onclick="setActive(\''+s.id+'\')">'
-      +'<div class="nav-dot" style="background:'+c+'"></div>'
-      +'<div class="nav-label">'+s.label+'</div>'
-      +(d2>0?'<div class="nav-pct">'+p2+'%</div>':'')
-      +'</button>';
-  }).join('');
-
-  var list = document.getElementById('list');
-  var html = '';
-  sec.groups.forEach(function(g,gi){
-    if(g.name){
-      if(g.name.startsWith('--')){
-        var lbl = g.name.replace(/^--\s*/,'').replace(/\s*--$/,'');
-        html += '<div class="group-day" style="background:'+col+'">'+lbl.charAt(0)+lbl.slice(1).toLowerCase()+'</div>';
-      } else {
-        html += '<div class="group-name">'+g.name+'</div>';
-      }
-    }
-    g.items.forEach(function(item,ii){
-      var k=key(gi,ii), isDone=!!checked[active][k];
-      html += '<div class="chore'+(isDone?' done':'')+'" onclick="tog(\''+gi+'\',\''+ii+'\',this)">'
-        +'<div class="chk'+(isDone?' on':'')+'" style="'+(isDone?'background:'+col:'')+'"><svg width="13" height="11" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#5a3726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
-        +'<div style="flex:1"><div class="chore-text">'+item.t+'</div>'+(item.n?'<div class="chore-note">'+item.n+'</div>':'')+'</div>'
-        +'</div>';
-    });
-  });
-  list.innerHTML = html;
-}
-
-window.setActive = function(id){ active=id; document.getElementById('scroll').scrollTop=0; save(); render(); };
-window.tog = function(gi,ii){ var k=key(gi,ii); checked[active][k]=!checked[active][k]; save(); render(); };
-window.resetSection = function(){ checked[active]={}; save(); render(); };
-
-render();
-</script>
-<script>
 {
-/* ===== Max & Ruby, coins and the treat shop ===== */
+/* ===================== Chores · with Max & Ruby ===================== */
 const L = '#6b4330';
+const COLORS = { green: '#f7b9b6', blue: '#a8dedf', yellow: '#f7d98d', orange: '#f6bf8a', brown: '#e9caa2', grey: '#e9caa2' };
 const EARN = { daily: 1, weekly: 2, monthly: 3, seasonal: 4, annual: 5 };
-const RKEY = 'chores.rewards.v1';
-let rw = { coins: 0, fed: {} };
+const BONUS = { daily: 5, weekly: 20, monthly: 40, seasonal: 60, annual: 100 };
+const SHORT = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', seasonal: 'Season', annual: 'Annual' };
+const TODAY_COL = '#f4a6a6', HOME_COL = '#bfe3e0';
+const HAPPY_GAIN = [8, 12, 18, 25, 35, 50, 80];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+const pad = n => String(n).padStart(2, '0');
+const dayKey = d => { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- saved state ---------- */
+const STORE = 'homeRhythm.v1', RKEY = 'chores.rewards.v1';
+const VIEWS = ['today'].concat(data.map(s => s.id), ['home']);
+let active = 'today';
+const checked = {};
+data.forEach(s => { checked[s.id] = {}; });
 try {
-  const sv = JSON.parse(localStorage.getItem(RKEY) || 'null');
-  if (sv && typeof sv.coins === 'number') rw = { coins: Math.max(0, Math.floor(sv.coins)), fed: sv.fed || {} };
+  const sv = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (sv) {
+    if (sv.checked) data.forEach(s => { if (sv.checked[s.id]) checked[s.id] = sv.checked[s.id]; });
+    if (sv.active && VIEWS.indexOf(sv.active) >= 0) active = sv.active;
+  }
 } catch (e) {}
+const saveState = () => { try { localStorage.setItem(STORE, JSON.stringify({ checked: checked, active: active })); } catch (e) {} };
+
+const RW_DEFAULT = () => ({
+  coins: 0, fed: {}, happy: { v: 60, t: Date.now() }, streak: { n: 0, last: '' }, dailyDate: '', bonus: {},
+  owned: [], wear: { max: null, ruby: null }, stickers: {}, pets: 0, lastOpen: 0,
+  settings: { sound: true, haptics: true, season: true, anchor: 6, remind: '09:00' }
+});
+function merge(d, s) {
+  if (!s || typeof s !== 'object') return d;
+  for (const k in d) {
+    if (s[k] === undefined || s[k] === null && k !== 'wear') continue;
+    if (d[k] && typeof d[k] === 'object' && !Array.isArray(d[k])) d[k] = Object.assign(d[k], typeof s[k] === 'object' ? s[k] : {});
+    else d[k] = s[k];
+  }
+  d.coins = Math.max(0, Math.floor(+d.coins || 0));
+  if (!Array.isArray(d.owned)) d.owned = [];
+  return d;
+}
+let rw = RW_DEFAULT();
+try { rw = merge(rw, JSON.parse(localStorage.getItem(RKEY) || 'null')); } catch (e) {}
 const saveRw = () => { try { localStorage.setItem(RKEY, JSON.stringify(rw)); } catch (e) {} };
+
+const sec = id => data.find(s => s.id === id);
+const total = s => s.groups.reduce((t, g) => t + g.items.length, 0);
+const done = id => Object.values(checked[id]).filter(Boolean).length;
 
 /* ---------- drawings ---------- */
 const COIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f7d98d" stroke="' + L + '" stroke-width="2.2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#dcab4c" stroke-width="1.8"/><path d="M12 15.2c-2.2-1.5-3.2-2.6-3.2-3.8a1.6 1.6 0 0 1 3.2-.6 1.6 1.6 0 0 1 3.2.6c0 1.2-1 2.3-3.2 3.8z" fill="#f7b9b6" stroke="' + L + '" stroke-width="1.2"/></svg>';
@@ -728,7 +787,42 @@ const HEART = c => '<svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 11.8 2 8a5
 const STAR = c => '<svg viewBox="0 0 24 24"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z" fill="' + (c || '#f7d98d') + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ZZZ = '<svg viewBox="0 0 24 24"><path d="M6 6h9L6 18h10" fill="none" stroke="' + L + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-function bunnySVG(isMax) {
+const COIN_SM = COIN.replace('<svg', '<svg width="20" height="20"');
+const TICK = '<svg width="13" height="11" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#5a3726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FLAME = '<svg viewBox="0 0 24 24"><path d="M12 22c-4.4 0-7-2.8-7-6.4 0-3.6 2.6-5.6 4-8.6.6 2 1.6 3 2.8 3.6C11.6 7 12.6 4 15 2c.4 3.6 4 6.6 4 11.6 0 4.6-2.8 8.4-7 8.4z" fill="#f6a25e" stroke="' + L + '" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 20c-1.8 0-3-1.2-3-2.8 0-1.8 1.4-2.8 2.2-4.2.9 1.8 3.8 2.6 3.8 4.6 0 1.4-1.2 2.4-3 2.4z" fill="#f7d98d"/></svg>';
+const CHECKS = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a8dedf" stroke="' + L + '" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="' + L + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const fl = (x, y, c, r) => {
+  r = r || 1;
+  return '<g stroke-width="1.2">' + [0, 72, 144, 216, 288].map(a => '<circle cx="' + (x + 2.3 * r * Math.cos((a - 90) * Math.PI / 180)).toFixed(1) + '" cy="' + (y + 2.3 * r * Math.sin((a - 90) * Math.PI / 180)).toFixed(1) + '" r="' + (1.9 * r).toFixed(1) + '" fill="' + c + '"/>').join('')
+    + '<circle cx="' + x + '" cy="' + y + '" r="' + (1.4 * r).toFixed(1) + '" fill="#f7d98d" stroke="none"/></g>';
+};
+const ACC_ART = {
+  bow: '<path d="M56 26.5L47.5 21.5c-2 3.4-2 7 0 10.4zM56 26.5l8.5-5c2 3.4 2 7 0 10.4z" fill="#f7a8ad" stroke-width="1.8"/><circle cx="56" cy="26.5" r="2.6" fill="#f48f9a" stroke-width="1.6"/>',
+  bandana: '<path d="M39.5 39C42 26 54 19.5 66 20c12 .5 21 7 23.5 15C80 30 70 28 62 28.5 53 29 45 32.5 39.5 39z" fill="#f7b9b6" stroke-width="1.8"/><path d="M41 37l-9-4 2.5 7.5zM41 37.5l-5.5 6.5 7.5.5z" fill="#f7b9b6" stroke-width="1.6"/><g fill="#fff" stroke="none"><circle cx="52" cy="27" r="1.3"/><circle cx="60" cy="23.5" r="1.3"/><circle cx="69" cy="23" r="1.3"/><circle cx="78" cy="25.5" r="1.3"/><circle cx="57" cy="27.5" r="1"/><circle cx="74" cy="27" r="1"/></g>',
+  crown: '<path d="M42 33Q60 17 87 29" fill="none" stroke="#9fd48e" stroke-width="1.8"/>' + fl(44, 31.5, '#f7b9b6') + fl(51.5, 25.5, '#a8dedf') + fl(59.5, 22, '#fff') + fl(68.5, 21, '#f7b9b6') + fl(77.5, 22.8, '#a8dedf') + fl(85, 27.5, '#fff'),
+  partyhat: '<path d="M69 24L79 1.5 88.5 27.5z" fill="#a8dedf" stroke-width="1.8"/><path d="M72.5 16.5l8.5 3M75.5 9.5l6.5 2.4" stroke="#f7a8ad" stroke-width="2.4"/><circle cx="79" cy="1.5" r="3.2" fill="#f7d98d" stroke-width="1.6"/>',
+  scarf: '<path d="M42.5 60Q62 72.5 84.5 61l2 6Q63 79.5 41.5 66.5z" fill="#a8dedf" stroke-width="1.8"/><path d="M50 67.5l-3.5 12.5 6.5.4 2-11.6z" fill="#a8dedf" stroke-width="1.6"/><path d="M48 66l1.5-4M56 69.5l1-4.6M65 70.6l.2-4.8M74 68.6l-.8-4.6" stroke="#fff" stroke-width="1.6"/>',
+  flower: fl(54, 27, '#f7b9b6', 1.5),
+  sunhat: '<ellipse cx="65" cy="25" rx="22" ry="5" fill="#f3d79a" stroke-width="1.8" transform="rotate(10 65 25)"/><path d="M55 25Q55.5 12 65.5 11.5 75.5 12 77 26.5z" fill="#f3d79a" stroke-width="1.8"/><path d="M55.3 21.5Q66 24.6 76.6 22.8l.3 3.4Q66 28.2 55.1 24.8z" fill="#f7a8ad" stroke="none"/>',
+  leaf: '<path d="M55.5 27.5C49 24 46.5 17 50 12.5c6.5 1.5 9.5 8.5 5.5 15z" fill="#f2a65a" stroke-width="1.6"/><path d="M55 26.5L51.5 15.5" stroke="#d27c36" stroke-width="1.2"/>'
+};
+const ACCS = [
+  { id: 'bow', name: 'Pink bow', price: 20, note: 'A sweet little bow' },
+  { id: 'bandana', name: 'Bandana', price: 30, note: 'Ready for chores, like your icon' },
+  { id: 'crown', name: 'Flower crown', price: 45, note: 'Bunny royalty' },
+  { id: 'partyhat', name: 'Party hat', price: 60, note: 'Every day is a party' }
+];
+const SEASON_ACC = { winter: 'scarf', spring: 'flower', summer: 'sunhat', autumn: 'leaf' };
+const SEASON_NAME = { scarf: 'a cozy scarf', flower: 'a spring flower', sunhat: 'a sun hat', leaf: 'an autumn leaf' };
+function season() { const m = new Date().getMonth(); return m === 11 || m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn'; }
+function accFor(name) {
+  const w = rw.wear[name];
+  if (w && rw.owned.indexOf(w) >= 0) return ACC_ART[w];
+  return rw.settings.season ? ACC_ART[SEASON_ACC[season()]] : '';
+}
+
+function bunnySVG(isMax, acc) {
   const O = '#c98580';
   const ear = isMax ? '#dcd5d2' : '#fff';
   const inner = '#f7c2ae';
@@ -751,6 +845,7 @@ function bunnySVG(isMax) {
     +   '<g class="nose"><ellipse cx="75.8" cy="51.2" rx="1.6" ry="1.1" fill="#f19aa6" stroke="none"/></g>'
     +   dots
     +   '<path d="M72.8 53.4q1.5 1.7 3 0q1.5 1.7 3 0" fill="none" stroke-width="1.6"/>'
+    +   (acc || '')
     + '</g>'
     + '<ellipse cx="56" cy="84" rx="6" ry="4" fill="#fff"/><ellipse cx="68" cy="83" rx="5.5" ry="3.8" fill="#fff"/>'
     + '</g></svg>';
@@ -774,44 +869,288 @@ const TREATS = [
     svg: g('<rect x="22" y="26" width="4.5" height="20" rx="2.2" fill="#fffaf6"/><circle cx="24" cy="17" r="14" fill="#f7b9b6"/><path d="M24 17m-1.5 0a2 2 0 1 1 3.4 1.4 5.2 5.2 0 1 1-7.6-4.6 8.6 8.6 0 1 1 11.8 10" fill="none" stroke="#fffaf6" stroke-width="3"/><path d="M24 33l-6-3v6zM24 33l6-3v6z" fill="#a8dedf" stroke-width="2"/>') }
 ];
 
+const STICKERS = [
+  { id: 'first-chore', name: 'First chore', hint: 'Check off any chore', art: () => CHECKS },
+  { id: 'first-treat', name: 'First treat', hint: 'Buy Max & Ruby a treat', art: () => TREATS[0].svg },
+  { id: 'treats-10', name: 'Treat lover', hint: 'Give 10 treats', art: () => TREATS[3].svg },
+  { id: 'treats-25', name: 'Spoiled', hint: 'Give 25 treats', art: () => TREATS[5].svg },
+  { id: 'lollipop', name: 'Sweet tooth', hint: 'Give a bunny lollipop', art: () => TREATS[6].svg },
+  { id: 'finish-daily', name: 'Daily done', hint: 'Finish every daily habit', art: () => STAR('#f7b9b6') },
+  { id: 'finish-weekly', name: 'Weekly done', hint: 'Finish the weekly reset', art: () => STAR('#a8dedf') },
+  { id: 'finish-monthly', name: 'Monthly done', hint: 'Finish the monthly deep clean', art: () => STAR('#f7d98d') },
+  { id: 'finish-seasonal', name: 'Season done', hint: 'Finish the seasonal deep', art: () => STAR('#f6bf8a') },
+  { id: 'finish-annual', name: 'Annual hero', hint: 'Finish the annual reset', art: () => STAR('#e9caa2') },
+  { id: 'streak-3', name: '3-day streak', hint: 'Finish daily habits 3 days in a row', art: () => FLAME },
+  { id: 'streak-7', name: '7-day streak', hint: 'Finish daily habits 7 days in a row', art: () => FLAME },
+  { id: 'streak-30', name: '30-day streak', hint: 'Finish daily habits 30 days in a row', art: () => FLAME },
+  { id: 'dressed', name: 'Dress up', hint: 'Buy an outfit', art: () => bunnySVG(false, ACC_ART.bow) },
+  { id: 'happy-100', name: 'Over the moon', hint: 'Fill the happiness meter', art: () => HEART() },
+  { id: 'pet-20', name: 'Best friends', hint: 'Pet Max & Ruby 20 times', art: () => HEART('#a8dedf') }
+];
+
+/* ---------- day rollover, streaks, happiness ---------- */
+function rollDay() {
+  const t = dayKey();
+  if (rw.dailyDate === t) return false;
+  const had = !!rw.dailyDate;
+  rw.dailyDate = t;
+  if (had) { checked.daily = {}; rw.bonus.daily = false; saveState(); }
+  saveRw();
+  return had;
+}
+function streakNow() { const s = rw.streak; return s.last === dayKey() || s.last === yesterdayKey() ? s.n : 0; }
+function bumpStreak() {
+  const t = dayKey(), s = rw.streak;
+  if (s.last === t) return;
+  s.n = s.last === yesterdayKey() ? s.n + 1 : 1;
+  s.last = t;
+  const prize = { 3: 10, 7: 25, 30: 100 }[s.n];
+  if (prize) { rw.coins += prize; sticker('streak-' + s.n); later(() => toast('<span class="t-art">' + FLAME + '</span>' + s.n + '-day streak! <b>+' + prize + ' coins</b>')); }
+}
+function happyNow() { const h = rw.happy; return Math.max(0, Math.min(100, h.v - (Date.now() - h.t) / 36e5 * 2)); }
+function addHappy(n) {
+  rw.happy = { v: Math.min(100, happyNow() + n), t: Date.now() };
+  saveRw();
+  if (rw.happy.v >= 100) sticker('happy-100');
+  updateHappy();
+}
+function happyLabel(v) { return v >= 90 ? 'Over the moon' : v >= 65 ? 'Happy and cozy' : v >= 40 ? 'Content' : v >= 20 ? 'A little peckish' : 'Missing you'; }
+
+/* ---------- sound & haptics ---------- */
+let actx = null;
+function audio() {
+  if (!rw.settings.sound) return null;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { return null; }
+  return actx;
+}
+function tone(freqs, dur, type, gap, vol) {
+  const a = audio();
+  if (!a) return;
+  freqs.forEach((f, i) => {
+    const t = a.currentTime + i * gap, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  });
+}
+const SFX = {
+  pop: () => tone([660, 990], 0.09, 'sine', 0.05, 0.1),
+  coin: () => tone([988, 1319], 0.12, 'triangle', 0.07, 0.07),
+  undo: () => tone([520, 390], 0.09, 'sine', 0.06, 0.08),
+  chime: () => tone([784, 988, 1175, 1568], 0.18, 'triangle', 0.09, 0.07),
+  party: () => tone([523, 659, 784, 1047, 784, 1047, 1319], 0.16, 'triangle', 0.08, 0.08),
+  buy: () => tone([659, 880, 1175], 0.12, 'triangle', 0.06, 0.08),
+  munch: () => tone([240, 190], 0.05, 'square', 0.05, 0.025)
+};
+const hap = document.createElement('label');
+hap.setAttribute('aria-hidden', 'true');
+hap.style.cssText = 'position:fixed;left:-20px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';
+hap.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+document.body.appendChild(hap);
+function buzz() {
+  if (!rw.settings.haptics) return;
+  if (navigator.vibrate) navigator.vibrate(12); else hap.click();
+}
+
+/* ---------- toasts ---------- */
+const toastEl = $('toast');
+let toastT = 0, nextToast = 0;
+function toast(html, action, ms) {
+  clearTimeout(toastT);
+  toastEl.innerHTML = '<span class="t-msg">' + html + '</span>' + (action ? '<button type="button" class="t-act">' + action.label + '</button>' : '');
+  if (action) toastEl.querySelector('.t-act').addEventListener('click', () => { hideToast(); action.fn(); });
+  toastEl.hidden = false;
+  toastEl.classList.remove('show'); void toastEl.offsetWidth; toastEl.classList.add('show');
+  toastT = setTimeout(hideToast, ms || 3200);
+  if (action) nextToast = Math.max(nextToast, Date.now() + (ms || 3200) + 300);
+}
+function hideToast() { toastEl.classList.remove('show'); clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, 260); }
+function later(fn) { const wait = Math.max(700, nextToast - Date.now()); nextToast = Date.now() + wait + 2800; setTimeout(fn, wait); }
+function sticker(id, quiet) {
+  if (rw.stickers[id]) return;
+  const s = STICKERS.find(x => x.id === id);
+  if (!s) return;
+  rw.stickers[id] = dayKey();
+  saveRw();
+  if (quiet) return;
+  later(() => { toast('<span class="t-art">' + s.art() + '</span>New sticker: <b>' + s.name + '</b>'); SFX.chime(); confetti(10); });
+  if (active === 'home') renderStickers();
+}
+
 /* ---------- coins ---------- */
-const coinBtn = document.getElementById('coins');
+const coinBtn = $('coins');
 document.querySelectorAll('.coin-ic').forEach(e => { e.innerHTML = COIN; });
 function updateCoins(bump) {
-  document.getElementById('coin-n').textContent = rw.coins;
-  document.getElementById('bal-n').textContent = rw.coins;
+  $('coin-n').textContent = rw.coins;
+  $('bal-n').textContent = rw.coins;
   if (bump) { coinBtn.classList.remove('bump'); void coinBtn.offsetWidth; coinBtn.classList.add('bump'); }
 }
-updateCoins();
 
-const _tog = window.tog;
-window.tog = function (gi, ii, el) {
-  const k = gi + '-' + ii, was = !!checked[active][k];
-  const box = el && el.querySelector('.chk');
-  const r = box ? box.getBoundingClientRect() : null;
-  const n = EARN[active] || 1;
-  _tog(gi, ii);
-  const now = !!checked[active][k];
-  if (now && !was) {
-    rw.coins += n; saveRw(); updateCoins(true);
-    if (r) fx('coinfx', r.left + r.width / 2, r.top, COIN.replace('<svg', '<svg width="20" height="20"') + '+' + n, { rise: 50 });
-  } else if (was && !now) {
-    rw.coins = Math.max(0, rw.coins - n); saveRw(); updateCoins();
+/* ---------- rendering ---------- */
+function isAnchor() { return new Date().getDay() === +rw.settings.anchor; }
+function todayParts() { const p = [sec('daily')]; if (isAnchor()) p.push(sec('weekly')); return p; }
+function todayProg() { let d = 0, t = 0; todayParts().forEach(s => { d += done(s.id); t += total(s); }); return { d: d, t: t }; }
+function tabs() {
+  return [{ id: 'today', label: 'Today', c: TODAY_COL }]
+    .concat(data.map(s => ({ id: s.id, label: SHORT[s.id], c: COLORS[s.color] })), [{ id: 'home', label: 'Bunnies', c: HOME_COL }]);
+}
+function renderNav() {
+  $('nav').innerHTML = tabs().map(t => {
+    let pct = '';
+    const s = sec(t.id);
+    if (s) { const d = done(t.id); if (d) pct = Math.round(d / total(s) * 100) + '%'; }
+    else if (t.id === 'today') { const p = todayProg(); if (p.d) pct = Math.round(p.d / p.t * 100) + '%'; }
+    const on = t.id === active;
+    return '<button type="button" class="nav-tab' + (on ? ' active' : '') + '" data-view="' + t.id + '"' + (on ? ' aria-current="page"' : '') + '>'
+      + '<span class="nav-dot" style="background:' + t.c + '"></span><span class="nav-label">' + t.label + '</span><span class="nav-pct">' + pct + '</span></button>';
+  }).join('');
+}
+function choreHTML(s, gi, ii, item, col) {
+  const on = !!checked[s.id][gi + '-' + ii];
+  return '<div class="chore' + (on ? ' done' : '') + '" role="checkbox" tabindex="0" aria-checked="' + on + '" data-s="' + s.id + '" data-g="' + gi + '" data-i="' + ii + '">'
+    + '<div class="chk' + (on ? ' on' : '') + '"' + (on ? ' style="background:' + col + '"' : '') + '>' + TICK + '</div>'
+    + '<div style="flex:1"><div class="chore-text">' + esc(item.t) + '</div>' + (item.n ? '<div class="chore-note">' + esc(item.n) + '</div>' : '') + '</div></div>';
+}
+function groupsHTML(s, col) {
+  let h = '';
+  s.groups.forEach((g, gi) => {
+    if (g.name) {
+      if (g.name.indexOf('--') === 0) {
+        const l = g.name.replace(/^--\s*/, '').replace(/\s*--$/, '');
+        h += '<div class="group-day" style="background:' + col + '">' + esc(l.charAt(0) + l.slice(1).toLowerCase()) + '</div>';
+      } else h += '<div class="group-name">' + esc(g.name) + '</div>';
+    }
+    g.items.forEach((it, ii) => { h += choreHTML(s, gi, ii, it, col); });
+  });
+  return h;
+}
+function setProgress(d, t, col) {
+  const pct = t ? Math.round(d / t * 100) : 0;
+  $('prog-text').textContent = d + ' of ' + t + ' done';
+  $('prog-pct').textContent = pct + '%';
+  $('prog-bar').style.width = pct + '%';
+  $('prog-bar').style.background = col;
+}
+function setCallout(text, col) { const c = $('callout'); c.textContent = text; c.style.background = col + '55'; }
+function streakChip(show) {
+  const el = $('streak'), n = streakNow();
+  if (!show) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = n ? FLAME + '<span>' + n + '-day streak</span>' : FLAME + '<span>Finish today’s habits to start a streak</span>';
+}
+function renderSection(s) {
+  const col = COLORS[s.color];
+  $('sec-title').textContent = s.title;
+  $('sec-meta').textContent = s.meta + ' · +' + EARN[s.id] + ' coin' + (EARN[s.id] > 1 ? 's' : '') + ' each, +' + BONUS[s.id] + ' when finished';
+  $('reset-btn').hidden = false;
+  streakChip(s.id === 'daily');
+  setCallout(s.callout, col);
+  setProgress(done(s.id), total(s), col);
+  $('list').innerHTML = groupsHTML(s, col);
+}
+function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!'; }
+function renderToday() {
+  const now = new Date(), parts = todayParts(), p = todayProg();
+  $('sec-title').textContent = 'Today';
+  $('sec-meta').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + (isAnchor() ? ' · Weekly reset day' : '');
+  $('reset-btn').hidden = true;
+  streakChip(true);
+  const n = streakNow(), hv = happyNow();
+  let msg = greeting() + ' Max & Ruby are feeling ' + happyLabel(hv).toLowerCase() + '. ';
+  msg += p.d >= p.t ? 'Everything for today is done. Lovely work!' : n ? 'Finish your daily habits to keep your ' + n + '-day streak going.' : 'Finish your daily habits to start a streak.';
+  setCallout(msg, TODAY_COL);
+  setProgress(p.d, p.t, TODAY_COL);
+  $('list').innerHTML = parts.map(s => {
+    const col = COLORS[s.color];
+    return '<div class="group-day" style="background:' + col + '">' + esc(s.title) + '</div>' + groupsHTML(s, col);
+  }).join('');
+}
+function render() {
+  renderNav();
+  const home = active === 'home';
+  $('sec-view').hidden = home;
+  $('home').hidden = !home;
+  if (home) renderHome();
+  else if (active === 'today') renderToday();
+  else renderSection(sec(active));
+}
+function setActive(id) {
+  if (VIEWS.indexOf(id) < 0) return;
+  if (active === 'home' && id !== 'home') stopPen();
+  active = id;
+  saveState();
+  $('scroll').scrollTop = 0;
+  render();
+  if (id === 'home') startPen();
+}
+
+/* ---------- checking chores ---------- */
+function toggle(sid, gi, ii, el, silent) {
+  const s = sec(sid), k = gi + '-' + ii, was = !!checked[sid][k], item = s.groups[gi].items[ii];
+  const box = el && el.querySelector('.chk'), r = box ? box.getBoundingClientRect() : null;
+  const n = EARN[sid] || 1;
+  checked[sid][k] = !was;
+  let finished = 0;
+  if (!was) {
+    rw.coins += n;
+    SFX.pop(); setTimeout(SFX.coin, 90); buzz();
+    if (r) fx('coinfx', r.left + r.width / 2, r.top, COIN_SM + '+' + n, { rise: 50 });
+    sticker('first-chore');
+    if (done(sid) === total(s) && !rw.bonus[sid]) {
+      rw.bonus[sid] = true;
+      finished = BONUS[sid];
+      rw.coins += finished;
+      if (sid === 'daily') bumpStreak();
+      sticker('finish-' + sid);
+      setTimeout(() => run(w => party(w, s, finished)), 350);
+    } else if (/rabbit|max & ruby/i.test(item.t) && !busy && !shopOpen && active !== 'home') {
+      setTimeout(() => run(thanks), 300);
+    }
+  } else {
+    rw.coins = Math.max(0, rw.coins - n);
+    if (rw.bonus[sid]) { rw.bonus[sid] = false; rw.coins = Math.max(0, rw.coins - BONUS[sid]); }
+    SFX.undo();
   }
-};
+  saveState(); saveRw(); updateCoins(!was); render();
+  const nb = document.querySelector('.chore[data-s="' + sid + '"][data-g="' + gi + '"][data-i="' + ii + '"] .chk');
+  if (nb && !was) nb.classList.add('pop');
+  if (silent) return;
+  const msg = finished ? 'All done! <b>+' + finished + ' bonus coins</b>' : (was ? 'Unchecked ' : 'Done: ') + '<b>' + esc(item.t) + '</b>';
+  toast(msg, { label: 'Undo', fn: () => toggle(sid, gi, ii, null, true) }, 4200);
+}
+$('list').addEventListener('click', e => {
+  const c = e.target.closest('.chore');
+  if (c) toggle(c.dataset.s, +c.dataset.g, +c.dataset.i, c);
+});
+$('list').addEventListener('keydown', e => {
+  const c = e.target.closest('.chore');
+  if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(c.dataset.s, +c.dataset.g, +c.dataset.i, c); }
+});
+$('nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setActive(b.dataset.view); });
+$('reset-btn').addEventListener('click', () => {
+  const s = sec(active);
+  if (!s) return;
+  const prev = Object.assign({}, checked[s.id]), prevBonus = rw.bonus[s.id];
+  checked[s.id] = {}; rw.bonus[s.id] = false;
+  saveState(); saveRw(); render();
+  toast('Reset <b>' + esc(s.title) + '</b>', { label: 'Undo', fn: () => { checked[s.id] = prev; rw.bonus[s.id] = prevBonus; saveState(); saveRw(); render(); SFX.undo(); } }, 4200);
+});
 
-/* ---------- stage ---------- */
-const layer = document.getElementById('bunny-layer');
+/* ---------- stage & effects ---------- */
+const layer = $('bunny-layer');
 function fitLayer() {
-  const nav = document.getElementById('nav');
-  layer.style.bottom = Math.max(0, innerHeight - nav.getBoundingClientRect().top) + 'px';
+  const nav = $('nav'), h = Math.max(0, innerHeight - nav.getBoundingClientRect().top);
+  layer.style.bottom = h + 'px';
+  document.documentElement.style.setProperty('--navh', h + 'px');
 }
 addEventListener('resize', fitLayer);
-fitLayer();
 const W = () => layer.clientWidth;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const rand = (a, b) => a + Math.random() * (b - a);
-
 function fx(kind, x, y, html, o) {
   o = o || {};
   const d = document.createElement('div');
@@ -820,21 +1159,34 @@ function fx(kind, x, y, html, o) {
   d.style.top = y + 'px';
   d.style.setProperty('--dx', (o.dx != null ? o.dx : rand(-24, 24)) + 'px');
   d.style.setProperty('--rise', (o.rise || 90) + 'px');
+  if (o.fall) d.style.setProperty('--fall', o.fall + 'px');
   if (o.bg) d.style.background = o.bg;
-  if (o.delay) d.style.animationDelay = o.delay + 'ms';
-  if (o.delay) d.style.opacity = 0;
+  if (o.delay) { d.style.animationDelay = o.delay + 'ms'; d.style.opacity = 0; }
   d.innerHTML = html || '';
   d.addEventListener('animationend', () => d.remove());
   layer.appendChild(d);
-  setTimeout(() => d.remove(), 6000);
+  setTimeout(() => d.remove(), 7000);
+  return d;
+}
+function confetti(n) {
+  const h = layer.clientHeight, cols = ['#f7b9b6', '#a8dedf', '#f7d98d', '#f6bf8a', '#fff'];
+  for (let i = 0; i < n; i++) fx('conf', rand(10, W() - 10), -14, '', { delay: rand(0, 900), bg: cols[i % cols.length], fall: h + 30, dx: rand(-60, 60) });
+}
+function shower(n) {
+  const h = layer.clientHeight;
+  for (let i = 0; i < n; i++) {
+    const art = i % 3 === 2 ? STAR(i % 2 ? '#a8dedf' : '#f7d98d') : HEART(i % 2 ? '#f7a8ad' : '#f9c6c6');
+    fx('long big', rand(20, W() - 20), h - rand(10, 60), art, { delay: i * 90, rise: rand(h * .35, h * .7) });
+  }
 }
 
-function makeBun(name, isMax) {
+/* ---------- the bunnies ---------- */
+function makeBun(name, isMax, parent) {
   const el = document.createElement('div');
   el.className = 'bun ' + name;
-  el.innerHTML = '<div class="bun-face"><div class="bun-body">' + bunnySVG(isMax) + '</div></div>';
-  layer.appendChild(el);
-  const b = { name, el, face: el.firstChild, body: el.firstChild.firstChild, w: isMax ? 78 : 64, x: -300, dir: 1 };
+  el.innerHTML = '<div class="bun-face"><div class="bun-body">' + bunnySVG(isMax, accFor(name)) + '</div></div>';
+  parent.appendChild(el);
+  const b = { name: name, isMax: isMax, el: el, face: el.firstChild, body: el.firstChild.firstChild, w: isMax ? 78 : 64, x: -300, dir: 1 };
   el.style.width = b.w + 'px';
   place(b, -300);
   el.addEventListener('click', () => pet(b));
@@ -850,51 +1202,54 @@ function headXY(b) {
   return { x: (b.dir > 0 ? r.left + r.width * .74 : r.left + r.width * .26) - l.left, y: r.top - l.top + r.height * .2 };
 }
 function noseX(b) { return b.dir > 0 ? b.x + b.w * .8 : b.x + b.w * .2; }
-
-const max = makeBun('max', true);
-const ruby = makeBun('ruby', false);
+const max = makeBun('max', true, layer);
+const ruby = makeBun('ruby', false, layer);
 const BOTH = [max, ruby];
+let penBuns = [];
+function dressAll() { BOTH.concat(penBuns).forEach(b => { b.body.innerHTML = bunnySVG(b.isMax, accFor(b.name)); }); }
 
 async function moveTo(b, x, speed, gait) {
   const d = x - b.x;
   if (Math.abs(d) < 1) return;
   face(b, d > 0 ? 1 : -1);
-  b.body.classList.add(gait || 'hop');
+  gait = gait || 'hop';
+  b.body.classList.add(gait);
   const a = b.el.animate([{ transform: 'translateX(' + b.x + 'px)' }, { transform: 'translateX(' + x + 'px)' }],
     { duration: Math.abs(d) / (speed || 170) * 1000, easing: 'linear', fill: 'forwards' });
-  try { await a.finished; place(b, x); } catch (e) {} finally { b.body.classList.remove(gait || 'hop'); a.cancel(); }
+  try { await a.finished; place(b, x); } catch (e) {} finally { b.body.classList.remove(gait); a.cancel(); }
 }
 function move(b, c, ms) {
   b.body.classList.remove(c); void b.body.offsetWidth; b.body.classList.add(c);
   return sleep(ms).then(() => b.body.classList.remove(c));
 }
 function hearts(b, n, big) {
-  for (let i = 0; i < n; i++) setTimeout(() => {
-    const h = headXY(b);
-    fx(big ? 'big' : '', h.x + rand(-10, 10), h.y, HEART(), { rise: rand(70, 120) });
-  }, i * 170);
+  for (let i = 0; i < n; i++) setTimeout(() => { const h = headXY(b); fx(big ? 'big' : '', h.x + rand(-10, 10), h.y, HEART(), { rise: rand(70, 120) }); }, i * 170);
 }
 function sparkles(b, n) {
-  for (let i = 0; i < n; i++) setTimeout(() => {
-    const h = headXY(b);
-    fx('', h.x + rand(-40, 40), h.y + rand(-10, 30), STAR(i % 2 ? '#a8dedf' : '#f7d98d'), { rise: rand(40, 90) });
-  }, i * 120);
+  for (let i = 0; i < n; i++) setTimeout(() => { const h = headXY(b); fx('', h.x + rand(-40, 40), h.y + rand(-10, 30), STAR(i % 2 ? '#a8dedf' : '#f7d98d'), { rise: rand(40, 90) }); }, i * 120);
 }
-function say(b, text, huge) { const h = headXY(b); fx('txt' + (huge ? ' huge' : ''), h.x, h.y - 10, '', { dx: 0, rise: 60 }); layer.lastChild.textContent = text; }
+function say(b, text, huge) { const h = headXY(b); const d = fx('txt' + (huge ? ' huge' : ''), h.x, h.y - 10, '', { dx: 0, rise: 60 }); d.textContent = text; }
 function leave(w, c, speed, gait) {
   const d = Math.random() < .5 ? -1 : 1;
   return w(Promise.all(c.map((b, i) => sleep(i * 220).then(() => moveTo(b, d < 0 ? -b.w - 30 : W() + 30, speed || 190, gait)))));
 }
 function cast() { const r = Math.random(); return r < .55 ? [max, ruby] : r < .78 ? [max] : [ruby]; }
 async function arrive(w, c, gait, speed) {
-  const side = Math.random() < .5 ? -1 : 1;
-  const spot = W() * rand(.32, .68);
+  const side = Math.random() < .5 ? -1 : 1, spot = W() * rand(.32, .68);
   c.forEach(b => enter(b, side));
   await w(Promise.all(c.map((b, i) => {
     const off = i ? (side < 0 ? -1 : 1) * (c[0].w * .55 + b.w * .5 + 6) : 0;
     return sleep(i * 260).then(() => moveTo(b, spot + off - b.w / 2, speed || 170, gait));
   })));
   if (c.length === 2) { face(c[0], c[1].x > c[0].x ? 1 : -1); face(c[1], c[0].x > c[1].x ? 1 : -1); }
+}
+let petAt = 0;
+function pet(b) {
+  if (b.el.parentNode === layer && offscreen(b)) return;
+  mood(b, 'wiggle', true); mood(b, 'joy', true);
+  hearts(b, 2); buzz();
+  setTimeout(() => { mood(b, 'wiggle', false); mood(b, 'joy', false); }, 1300);
+  if (Date.now() - petAt > 4000) { petAt = Date.now(); rw.pets = (rw.pets || 0) + 1; addHappy(1); if (rw.pets >= 20) sticker('pet-20'); }
 }
 
 /* ---------- scenes ---------- */
@@ -919,20 +1274,17 @@ async function run(scene) {
   try { await scene(w); } catch (e) { if (e !== STOP) console.error(e); }
   finally { if (T === token) { busy = false; schedule(); } }
 }
-function schedule(ms) {
-  clearTimeout(timer);
-  timer = setTimeout(ambient, ms != null ? ms : rand(30000, 75000));
-}
+function schedule(ms) { clearTimeout(timer); timer = setTimeout(ambient, ms != null ? ms : rand(30000, 75000)); }
 function ambient() {
-  if (busy || shopOpen || document.hidden) { schedule(8000); return; }
+  if (busy || shopOpen || document.hidden || active === 'home') { schedule(8000); return; }
   const scenes = [visit, visit, sniff, binkies, zoomies, nap];
   run(scenes[Math.floor(Math.random() * scenes.length)]);
 }
-
 async function visit(w) {
   const c = cast();
   await arrive(w, c);
   c.forEach(b => mood(b, 'wiggle', true));
+  if (happyNow() < 25) say(c[0], 'treats please?');
   await w(sleep(1500));
   c.forEach(b => mood(b, 'twitch', true));
   hearts(c[0], 1);
@@ -1003,11 +1355,46 @@ async function nap(w) {
   await w(sleep(400));
   await leave(w, c);
 }
-function pet(b) {
-  if (offscreen(b)) return;
-  mood(b, 'wiggle', true); mood(b, 'joy', true);
-  hearts(b, 2);
-  setTimeout(() => { mood(b, 'wiggle', false); mood(b, 'joy', false); }, 1300);
+async function thanks(w) {
+  await arrive(w, BOTH);
+  BOTH.forEach(b => { mood(b, 'joy', true); mood(b, 'wiggle', true); hearts(b, 2); });
+  say(max, 'thank you!');
+  addHappy(3);
+  await w(sleep(1900));
+  BOTH.forEach(b => ['joy', 'wiggle'].forEach(m => mood(b, m, false)));
+  await leave(w, BOTH);
+}
+async function welcome(w) {
+  await arrive(w, BOTH);
+  BOTH.forEach(b => { mood(b, 'wiggle', true); hearts(b, 3); });
+  say(ruby, happyNow() < 25 ? 'we missed you! treats?' : 'we missed you!');
+  await w(sleep(2300));
+  BOTH.forEach(b => mood(b, 'wiggle', false));
+  await leave(w, BOTH);
+}
+async function showOff(w) {
+  await arrive(w, BOTH);
+  say(ruby, 'how do we look?');
+  await w(Promise.all(BOTH.map((b, i) => sleep(i * 300).then(() => { sparkles(b, 4); return move(b, 'binky', 900); }))));
+  BOTH.forEach(b => { mood(b, 'joy', true); hearts(b, 2); });
+  await w(sleep(1200));
+  BOTH.forEach(b => mood(b, 'joy', false));
+  await leave(w, BOTH);
+}
+async function party(w, s, bonus) {
+  confetti(40); SFX.party();
+  const cx = W() / 2;
+  enter(max, -1); enter(ruby, 1);
+  await w(Promise.all([moveTo(max, cx - max.w - 8, 320, 'run'), sleep(120).then(() => moveTo(ruby, cx + 8, 320, 'run'))]));
+  face(max, 1); face(ruby, -1);
+  BOTH.forEach(b => { mood(b, 'joy', true); mood(b, 'glow', true); });
+  say(max, s.title + ' done!', true);
+  fx('coinfx', cx, layer.clientHeight * .45, COIN_SM + '+' + bonus + ' bonus', { dx: 0, rise: 80 });
+  for (let k = 0; k < 2; k++) await w(Promise.all(BOTH.map((b, i) => sleep(i * 250).then(() => { sparkles(b, 4); return move(b, 'binky', 900); }))));
+  BOTH.forEach(b => hearts(b, 4, true));
+  await w(sleep(1400));
+  BOTH.forEach(b => ['joy', 'glow'].forEach(m => mood(b, m, false)));
+  await leave(w, BOTH, 260, 'run');
 }
 
 /* ---------- feeding ---------- */
@@ -1028,7 +1415,7 @@ function crumbs(t, el, n) {
 async function feed(w, t) {
   const cx = W() / 2;
   enter(max, -1); enter(ruby, 1);
-  const mx = cx - 18 - max.w * .8, rx = cx + 18 - ruby.w * .2;
+  const mx = cx - 20 - max.w * .8, rx = cx + 20 - ruby.w * .2;
   await w(Promise.all([moveTo(max, mx, 230), sleep(160).then(() => moveTo(ruby, rx, 230))]));
   face(max, 1); face(ruby, -1);
   if (t.tier >= 2) BOTH.forEach(b => mood(b, 'wiggle', true));
@@ -1040,6 +1427,7 @@ async function feed(w, t) {
   for (let s = 3; s >= 0; s--) {
     await w(sleep(bite));
     treats.forEach(el => { el.style.transform = 'scale(' + (s / 4) + ')'; crumbs(t, el, 3); });
+    SFX.munch();
     say(s % 2 ? max : ruby, words[(3 - s + t.tier) % words.length]);
   }
   treats.forEach(el => el.remove());
@@ -1053,15 +1441,12 @@ async function react(w, tier) {
   const n = [1, 2, 3, 3, 4, 5, 7][tier - 1];
   BOTH.forEach((b, i) => setTimeout(() => hearts(b, n, tier >= 6), i * 200));
   if (tier <= 2) { await w(sleep(1600)); return; }
-  if (tier >= 3) BOTH.forEach(b => mood(b, 'twitch', true));
+  BOTH.forEach(b => mood(b, 'twitch', true));
   if (tier === 3) { await w(sleep(1800)); return; }
   if (tier >= 6) BOTH.forEach(b => mood(b, 'glow', true));
   say(max, ['yum!', 'yay!', 'so happy!', 'best treat ever!'][tier - 4], tier >= 6);
   if (tier === 4) { await w(Promise.all(BOTH.map((b, i) => sleep(i * 250).then(() => move(b, 'boing', 450))))); await w(sleep(1300)); return; }
-  const jumps = tier - 4;
-  for (let k = 0; k < jumps; k++) {
-    await w(Promise.all(BOTH.map((b, i) => sleep(i * 280).then(() => { sparkles(b, 3 + tier - 5); return move(b, 'binky', 900); }))));
-  }
+  for (let k = 0; k < tier - 4; k++) await w(Promise.all(BOTH.map((b, i) => sleep(i * 280).then(() => { sparkles(b, 3 + tier - 5); return move(b, 'binky', 900); }))));
   if (tier >= 6) shower(tier === 7 ? 26 : 12);
   if (tier === 7) {
     const home = BOTH.map(b => b.x);
@@ -1077,43 +1462,289 @@ async function react(w, tier) {
   }
   await w(sleep(1500));
 }
-function shower(n) {
-  const h = layer.clientHeight;
-  for (let i = 0; i < n; i++) {
-    const art = i % 3 === 2 ? STAR(i % 2 ? '#a8dedf' : '#f7d98d') : HEART(i % 2 ? '#f7a8ad' : '#f9c6c6');
-    fx('long big', rand(20, W() - 20), h - rand(10, 60), art, { delay: i * 90, rise: rand(h * .35, h * .7) });
-  }
-}
 
 /* ---------- shop ---------- */
-const shop = document.getElementById('shop');
+const shop = $('shop');
+function heartsRow(n) { return '<div class="joy-row" aria-label="Happiness ' + n + ' of 7">' + HEART().repeat(n) + '</div>'; }
+function accArt(id) { return '<span class="acc-art">' + bunnySVG(false, ACC_ART[id]) + '</span>'; }
 function renderShop() {
-  document.getElementById('treats').innerHTML = TREATS.map(t => {
+  $('treats').innerHTML = TREATS.map(t => {
     const need = t.price - rw.coins, fed = rw.fed[t.id] || 0;
     return '<div class="treat-row"><div class="treat-art">' + t.svg + '</div><div class="treat-info">'
       + '<div class="treat-name">' + t.name + '</div><div class="treat-note">' + (need > 0 ? need + ' more coins needed' : t.note) + (fed ? ' · given ' + fed + '×' : '') + '</div>'
-      + '<div class="joy-row" aria-label="Happiness ' + t.tier + ' of 7">' + HEART().repeat(t.tier) + '</div></div>'
-      + '<button class="buy" type="button" data-id="' + t.id + '"' + (need > 0 ? ' disabled' : '') + ' aria-label="Buy ' + t.name + ' for ' + t.price + ' coins">' + COIN + '<span>' + t.price + '</span></button></div>';
+      + heartsRow(t.tier) + '</div>'
+      + '<button class="buy" type="button" data-treat="' + t.id + '"' + (need > 0 ? ' disabled' : '') + ' aria-label="Buy ' + t.name + ' for ' + t.price + ' coins">' + COIN + '<span>' + t.price + '</span></button></div>';
   }).join('');
+  $('outfits').innerHTML = ACCS.map(a => {
+    const own = rw.owned.indexOf(a.id) >= 0, need = a.price - rw.coins;
+    return '<div class="treat-row"><div class="treat-art">' + accArt(a.id) + '</div><div class="treat-info">'
+      + '<div class="treat-name">' + a.name + '</div><div class="treat-note">' + (own ? 'Owned · dress them in the Bunnies tab' : need > 0 ? need + ' more coins needed' : a.note) + '</div></div>'
+      + (own ? '<span class="owned">Owned</span>' : '<button class="buy" type="button" data-acc="' + a.id + '"' + (need > 0 ? ' disabled' : '') + ' aria-label="Buy ' + a.name + ' for ' + a.price + ' coins">' + COIN + '<span>' + a.price + '</span></button>') + '</div>';
+  }).join('');
+  const v = happyNow();
+  $('shop-happy').innerHTML = '<span>Happiness: <b>' + happyLabel(v) + '</b></span><span class="meter sm"><i style="width:' + v + '%"></i></span>';
 }
 function openShop() { renderShop(); updateCoins(); shop.hidden = false; shopOpen = true; }
 function closeShop() { shop.hidden = true; shopOpen = false; }
 coinBtn.addEventListener('click', openShop);
-document.getElementById('shop-close').addEventListener('click', closeShop);
-shop.addEventListener('click', e => {
-  if (e.target === shop) { closeShop(); return; }
-  const btn = e.target.closest('.buy');
-  if (!btn || btn.disabled) return;
-  const t = TREATS.find(x => x.id === btn.dataset.id);
-  if (!t || rw.coins < t.price) return;
+$('shop-close').addEventListener('click', closeShop);
+function totalFed() { return Object.values(rw.fed).reduce((a, b) => a + b, 0); }
+function buyTreat(t) {
+  if (rw.coins < t.price) return;
   rw.coins -= t.price;
   rw.fed[t.id] = (rw.fed[t.id] || 0) + 1;
-  saveRw(); updateCoins(true); closeShop();
+  saveRw(); updateCoins(true); closeShop(); SFX.buy();
+  addHappy(HAPPY_GAIN[t.tier - 1]);
+  sticker('first-treat');
+  if (totalFed() >= 10) sticker('treats-10');
+  if (totalFed() >= 25) sticker('treats-25');
+  if (t.id === 'lollipop') sticker('lollipop');
+  if (active === 'home') setActive('today');
   setTimeout(() => run(w => feed(w, t)), 250);
+}
+function buyAcc(a) {
+  if (rw.coins < a.price || rw.owned.indexOf(a.id) >= 0) return;
+  rw.coins -= a.price;
+  rw.owned.push(a.id);
+  const who = !rw.wear.ruby ? 'ruby' : !rw.wear.max ? 'max' : 'ruby';
+  rw.wear[who] = a.id;
+  saveRw(); updateCoins(true); SFX.buy(); dressAll();
+  sticker('dressed');
+  toast((who === 'ruby' ? 'Ruby' : 'Max') + ' is wearing the <b>' + a.name.toLowerCase() + '</b>');
+  if (active === 'home') { renderWardrobe(); return; }
+  closeShop();
+  setTimeout(() => run(showOff), 250);
+}
+shop.addEventListener('click', e => {
+  if (e.target === shop) { closeShop(); return; }
+  const b = e.target.closest('.buy');
+  if (!b || b.disabled) return;
+  if (b.dataset.treat) buyTreat(TREATS.find(x => x.id === b.dataset.treat));
+  if (b.dataset.acc) { buyAcc(ACCS.find(x => x.id === b.dataset.acc)); renderShop(); }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && shopOpen) closeShop(); });
 
-schedule(6000);
+/* ---------- Bunnies tab ---------- */
+const homeEl = $('home');
+let homeBuilt = false, penTimers = [];
+function buildHome() {
+  homeBuilt = true;
+  homeEl.innerHTML =
+    '<div class="home-head"><h2>Max &amp; Ruby’s home</h2><p>Tap them for cuddles. They live on your treats and your hard work.</p></div>'
+    + '<div class="pen" id="pen"><div class="garland"></div>'
+    + '<svg class="pen-house" viewBox="0 0 90 80"><g stroke="' + L + '" stroke-width="2.5" stroke-linejoin="round"><path d="M10 40L45 10l35 30z" fill="#f7b9b6"/><rect x="16" y="38" width="58" height="38" rx="4" fill="#f3d79a"/><path d="M34 76V60a11 11 0 0 1 22 0v16z" fill="#8a5a43"/></g><circle cx="45" cy="28" r="4" fill="#fff" stroke="' + L + '" stroke-width="2"/></svg>'
+    + '<svg class="pen-hay" viewBox="0 0 80 46"><g stroke="' + L + '" stroke-width="2.5" stroke-linejoin="round"><path d="M4 44Q8 10 40 6q32 4 36 38z" fill="#f5d77e"/><path d="M20 40l6-24M34 42l2-30M48 42l-1-30M60 40l-5-22" stroke="#d2a640" stroke-width="1.8"/></g></svg>'
+    + '<svg class="pen-bowl" viewBox="0 0 44 22"><g stroke="' + L + '" stroke-width="2.4" stroke-linejoin="round"><path d="M3 6h38l-5 14H8z" fill="#a8dedf"/><ellipse cx="22" cy="6" rx="19" ry="3.6" fill="#d9f3f3"/></g></svg>'
+    + '<svg class="pen-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f7b9b6" stroke="' + L + '" stroke-width="2.2"/><path d="M3 10q9 4 18 0M5 17q7-4 14 0" fill="none" stroke="#fff" stroke-width="2"/></svg>'
+    + '</div>'
+    + '<section class="card" id="happy-card"></section>'
+    + '<section class="card" id="streak-card"></section>'
+    + '<section class="card"><h3>Wardrobe</h3><div id="wardrobe"></div><p class="small" id="season-note"></p></section>'
+    + '<section class="card"><h3>Sticker book</h3><div class="stickers" id="stickers"></div></section>'
+    + '<section class="card"><h3>Settings</h3><div id="settings"></div></section>'
+    + '<section class="card"><h3>Backup</h3><p class="small">Your progress lives only on this phone. Copy a backup code and keep it somewhere safe, like Notes. Paste it here to restore.</p>'
+    + '<div class="btn-row"><button type="button" class="pill" id="bk-copy">Copy backup code</button></div>'
+    + '<label class="lbl" for="bk-text">Backup code</label><textarea id="bk-text" rows="3" placeholder="Paste a backup code here"></textarea>'
+    + '<div class="btn-row"><button type="button" class="pill" id="bk-restore">Restore from code</button></div><p class="small" id="bk-status" role="status"></p></section>';
+  const pen = $('pen');
+  penBuns = [makeBun('max', true, pen), makeBun('ruby', false, pen)];
+  $('happy-card').addEventListener('click', e => { if (e.target.closest('#feed-btn')) openShop(); });
+  $('wardrobe').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.buy) { buyAcc(ACCS.find(a => a.id === b.dataset.buy)); return; }
+    const who = b.dataset.who, id = b.dataset.wear;
+    rw.wear[who] = rw.wear[who] === id ? null : id;
+    saveRw(); dressAll(); renderWardrobe(); SFX.pop(); buzz();
+    const pb = penBuns[who === 'max' ? 0 : 1];
+    hearts(pb, 2); move(pb, 'binky', 900);
+  });
+  $('stickers').addEventListener('click', e => {
+    const b = e.target.closest('.stk');
+    if (!b) return;
+    const s = STICKERS.find(x => x.id === b.dataset.id);
+    toast(rw.stickers[s.id] ? '<b>' + s.name + '</b> · earned ' + rw.stickers[s.id] : 'Locked: ' + s.hint);
+  });
+  $('settings').addEventListener('click', e => {
+    const b = e.target.closest('[role="switch"]');
+    if (b) {
+      const k = b.dataset.key;
+      rw.settings[k] = !rw.settings[k];
+      saveRw(); renderSettings();
+      if (k === 'season') { buildSeason(); dressAll(); renderWardrobe(); }
+      if (k === 'sound' && rw.settings.sound) SFX.pop();
+      if (k === 'haptics') buzz();
+    }
+    if (e.target.closest('#remind-btn')) addReminder();
+  });
+  $('settings').addEventListener('change', e => {
+    if (e.target.id === 'anchor') { rw.settings.anchor = +e.target.value; saveRw(); renderNav(); }
+    if (e.target.id === 'remind') { rw.settings.remind = e.target.value || '09:00'; saveRw(); }
+  });
+  $('bk-copy').addEventListener('click', copyBackup);
+  $('bk-restore').addEventListener('click', restoreBackup);
+}
+function updateHappy() {
+  if (!homeBuilt) return;
+  const v = happyNow();
+  $('happy-card').innerHTML = '<h3>Happiness</h3><div class="happy-row"><span class="happy-lbl">' + happyLabel(v) + '</span><span class="small">' + Math.round(v) + '%</span></div>'
+    + '<div class="meter"><i style="width:' + v + '%"></i></div>'
+    + '<p class="small">Treats, chores for them and cuddles make them happier. It slowly drifts down over a day or two.</p>'
+    + '<div class="btn-row"><button type="button" class="pill warm" id="feed-btn">' + COIN + ' Buy treats</button><span class="small">Treats given: <b>' + totalFed() + '</b></span></div>';
+}
+function renderStreakCard() {
+  const n = streakNow(), next = [3, 7, 30].find(m => m > n);
+  $('streak-card').innerHTML = '<h3>Daily streak</h3><div class="streak-big">' + FLAME + '<b>' + n + '</b><span>day' + (n === 1 ? '' : 's') + '</span></div>'
+    + '<p class="small">' + (rw.streak.last === dayKey() ? 'Today’s habits are done. ' : 'Finish all your daily habits today to keep it going. ')
+    + (next ? 'Next bonus at ' + next + ' days: +' + { 3: 10, 7: 25, 30: 100 }[next] + ' coins.' : 'You’re a legend. 30+ days!') + '</p>';
+}
+function renderWardrobe() {
+  if (!homeBuilt) return;
+  $('wardrobe').innerHTML = ACCS.map(a => {
+    const own = rw.owned.indexOf(a.id) >= 0;
+    const btns = own
+      ? ['max', 'ruby'].map(who => '<button type="button" class="wear" data-who="' + who + '" data-wear="' + a.id + '" aria-pressed="' + (rw.wear[who] === a.id) + '">' + (who === 'max' ? 'Max' : 'Ruby') + '</button>').join('')
+      : '<button type="button" class="buy" data-buy="' + a.id + '"' + (rw.coins < a.price ? ' disabled' : '') + ' aria-label="Buy ' + a.name + ' for ' + a.price + ' coins">' + COIN + '<span>' + a.price + '</span></button>';
+    return '<div class="ward-row"><div class="treat-art">' + accArt(a.id) + '</div><div class="treat-info"><div class="treat-name">' + a.name + '</div><div class="treat-note">' + a.note + '</div></div><div class="wear-btns">' + btns + '</div></div>';
+  }).join('');
+  $('season-note').textContent = rw.settings.season
+    ? 'When they aren’t wearing an outfit, they dress for the season. Right now that’s ' + SEASON_NAME[SEASON_ACC[season()]] + '.'
+    : 'Seasonal outfits are off in Settings.';
+}
+function renderStickers() {
+  if (!homeBuilt) return;
+  const got = STICKERS.filter(s => rw.stickers[s.id]).length;
+  $('stickers').innerHTML = STICKERS.map(s => {
+    const on = !!rw.stickers[s.id];
+    return '<button type="button" class="stk' + (on ? '' : ' locked') + '" data-id="' + s.id + '" aria-label="' + s.name + (on ? ', earned' : ', locked: ' + s.hint) + '"><span class="stk-art">' + s.art() + '</span><span class="stk-name">' + s.name + '</span></button>';
+  }).join('') + '<p class="small stk-count">' + got + ' of ' + STICKERS.length + ' collected</p>';
+}
+function sw(key, label) { return '<div class="set-row"><span>' + label + '</span><button type="button" class="sw" role="switch" data-key="' + key + '" aria-checked="' + !!rw.settings[key] + '" aria-label="' + label + '"></button></div>'; }
+function renderSettings() {
+  $('settings').innerHTML = sw('sound', 'Sound effects') + sw('haptics', 'Haptic taps') + sw('season', 'Seasonal effects and outfits')
+    + '<div class="set-row"><label for="anchor">Weekly reset day</label><select id="anchor">' + DAYS.map((d, i) => '<option value="' + i + '"' + (+rw.settings.anchor === i ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div>'
+    + '<div class="set-row"><label for="remind">Daily reminder</label><input type="time" id="remind" value="' + esc(rw.settings.remind || '09:00') + '"></div>'
+    + '<div class="btn-row"><button type="button" class="pill" id="remind-btn">Add reminder to Calendar</button></div>'
+    + '<p class="small">Adds a repeating daily event to your phone’s calendar that links back to this app.</p>';
+}
+function renderHome() {
+  if (!homeBuilt) { buildHome(); renderSettings(); }
+  updateHappy(); renderStreakCard(); renderWardrobe(); renderStickers();
+}
+function penAct(b) {
+  const pen = $('pen'), r = Math.random();
+  if (r < .4) return moveTo(b, rand(8, pen.clientWidth - b.w - 8), 90);
+  if (r < .58) { mood(b, 'wiggle', true); return sleep(1400).then(() => mood(b, 'wiggle', false)); }
+  if (r < .72) { mood(b, 'twitch', true); mood(b, 'joy', true); return sleep(1500).then(() => { mood(b, 'twitch', false); mood(b, 'joy', false); }); }
+  if (r < .85) {
+    mood(b, 'loaf', true); mood(b, 'joy', true);
+    let p = Promise.resolve();
+    for (let i = 0; i < 3; i++) p = p.then(() => { const h = headXY(b); fx('', h.x + 10, h.y, ZZZ, { dx: 16, rise: 50 }); return sleep(900); });
+    return p.then(() => { mood(b, 'loaf', false); mood(b, 'joy', false); });
+  }
+  if (r < .93) { sparkles(b, 2); return move(b, 'binky', 900); }
+  return move(b, 'boing', 450);
+}
+function penLoop(b, ms) {
+  penTimers.push(setTimeout(() => {
+    if (active !== 'home' || document.hidden) return;
+    penAct(b).then(() => penLoop(b, rand(1800, 4500)));
+  }, ms));
+}
+function startPen() {
+  stopPen();
+  const w = $('pen').clientWidth;
+  penBuns.forEach((b, i) => { b.el.getAnimations().forEach(a => a.cancel()); place(b, i ? w * .58 : w * .3); face(b, i ? -1 : 1); penLoop(b, 1200 + i * 900); });
+}
+function stopPen() { penTimers.forEach(clearTimeout); penTimers = []; }
+
+/* ---------- reminders & backup ---------- */
+function addReminder() {
+  const parts = (rw.settings.remind || '09:00').split(':'), d = new Date(), u = new Date();
+  const start = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(parts[0]) + pad(parts[1]) + '00';
+  const stamp = u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()) + 'T' + pad(u.getUTCHours()) + pad(u.getUTCMinutes()) + '00Z';
+  const url = location.href.split('#')[0];
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Chores//Max and Ruby//EN', 'BEGIN:VEVENT', 'UID:chores-daily-' + Date.now() + '@chores',
+    'DTSTAMP:' + stamp, 'DTSTART:' + start, 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:Chores with Max & Ruby',
+    'DESCRIPTION:Time for your daily habits! ' + url, 'URL:' + url, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY',
+    'DESCRIPTION:Max & Ruby are waiting!', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'chores-reminder.ics';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  toast('Opening your calendar…');
+}
+function backupCode() { return btoa(unescape(encodeURIComponent(JSON.stringify({ app: 'chores', v: 1, at: Date.now(), checked: checked, active: active, rw: rw })))); }
+function bkStatus(t) { $('bk-status').textContent = t; }
+function copyBackup() {
+  const code = backupCode(), ta = $('bk-text');
+  ta.value = code;
+  const fallback = () => { ta.focus(); ta.select(); bkStatus('Code is in the box above. Select it and copy.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => bkStatus('Copied! Paste it somewhere safe, like Notes.'), fallback);
+  else fallback();
+}
+let restoreArmed = 0;
+function restoreBackup() {
+  const raw = $('bk-text').value.trim();
+  if (!raw) { bkStatus('Paste a backup code first.'); return; }
+  let o;
+  try { o = JSON.parse(decodeURIComponent(escape(atob(raw)))); if (!o || o.app !== 'chores' || !o.rw || !o.checked) throw 0; }
+  catch (e) { bkStatus('That code didn’t work. Make sure you copied all of it.'); return; }
+  if (Date.now() - restoreArmed > 5000) { restoreArmed = Date.now(); $('bk-restore').textContent = 'Tap again to replace everything'; setTimeout(() => { $('bk-restore').textContent = 'Restore from code'; }, 5000); return; }
+  restoreArmed = 0;
+  data.forEach(s => { checked[s.id] = o.checked[s.id] || {}; });
+  rw = merge(RW_DEFAULT(), o.rw);
+  saveState(); saveRw(); updateCoins(true); dressAll(); buildSeason(); renderSettings(); render();
+  $('bk-restore').textContent = 'Restore from code';
+  bkStatus('Restored! Welcome back.');
+  SFX.chime();
+}
+
+/* ---------- seasonal effects ---------- */
+function buildSeason() {
+  const el = $('season');
+  el.innerHTML = '';
+  if (!rw.settings.season || reduceMotion) return;
+  const s = season();
+  const art = {
+    winter: () => '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="#fff" stroke="#d9c4b8" stroke-width="1.2"/></svg>',
+    spring: () => '<svg viewBox="0 0 12 12"><ellipse cx="6" cy="6" rx="5" ry="3" fill="#f9c6c6" stroke="#e8a4a8" stroke-width="1" transform="rotate(30 6 6)"/></svg>',
+    summer: () => STAR(Math.random() < .5 ? '#f7d98d' : '#fff3c9'),
+    autumn: () => '<svg viewBox="0 0 12 12"><path d="M6 11C2 8 1 4 3 1c3 0 6 2 8 6-1 2-3 4-5 4z" fill="' + (Math.random() < .5 ? '#f6bf8a' : '#e9caa2') + '" stroke="#c98a5a" stroke-width="1"/></svg>'
+  }[s];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('span');
+    p.className = 'flake ' + s;
+    const size = rand(8, s === 'winter' ? 13 : 16);
+    p.style.cssText = 'left:' + rand(0, 100) + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + rand(10, 20) + 's;animation-delay:' + rand(-20, 0) + 's;--dx:' + rand(-60, 60) + 'px;--rot:' + rand(-360, 360) + 'deg';
+    p.innerHTML = art();
+    el.appendChild(p);
+  }
+}
+
+/* ---------- start up ---------- */
+rollDay();
+if (Object.values(checked).some(c => Object.values(c).some(Boolean))) sticker('first-chore', true);
+if (totalFed() >= 1) sticker('first-treat', true);
+if (totalFed() >= 10) sticker('treats-10', true);
+if (totalFed() >= 25) sticker('treats-25', true);
+if (rw.fed.lollipop) sticker('lollipop', true);
+updateCoins();
+buildSeason();
+render();
+fitLayer();
+if (active === 'home') startPen();
+const away = rw.lastOpen ? Date.now() - rw.lastOpen : 0;
+rw.lastOpen = Date.now(); saveRw();
+if (away > 18 * 36e5) timer = setTimeout(() => { if (!busy && active !== 'home') run(welcome); else schedule(); }, 1500);
+else schedule(6000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { rw.lastOpen = Date.now(); saveRw(); return; }
+  if (rollDay()) render();
+  if (active === 'home') { updateHappy(); startPen(); }
+});
 }
 
 </script>
