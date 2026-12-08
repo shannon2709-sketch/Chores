@@ -96,6 +96,7 @@ button { font-family: inherit; }
 .bun svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bun .head { transform-box: fill-box; transform-origin: 25% 85%; }
 .bun .ear { transform-box: fill-box; transform-origin: 50% 100%; }
+.bun .ear-b { transform-origin: 92% 85%; }
 .bun .nose { transform-box: fill-box; transform-origin: 50% 50%; }
 .bun .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.2s infinite; }
 .bun.ruby .eye { animation-delay: -1.9s; }
@@ -738,10 +739,9 @@ function bunnySVG(isMax) {
     + '<ellipse cx="25" cy="83.5" rx="9" ry="4.2" fill="#fff"/>'
     + '<path d="M14 72C10 58 22 49 40 49c14 0 24 6 28 16 4 10-4 21-22 21-16 0-29-4-32-14z" fill="#fff"/>'
     + '<g class="head">'
-    +   '<g class="ear ear-b"><path d="M48 31C37 33 25 28 22 21c-1-4 3-6 9-5 8 1 16 6 21 11z" fill="' + ear + '"/>'
-    +     '<path d="M44 28c-6 0-13-3-16-7 4-1 10 1 15 4z" fill="' + inner + '" stroke="none"/></g>'
-    +   '<g class="ear ear-f"><path d="M63 24C59 15 61 4 66 2c4-1 7 3 8 9 1 5 0 10-2 14z" fill="' + ear + '"/>'
-    +     '<path d="M65 20c-2-6-1-12 2-14 2 2 3 8 2 14z" fill="' + inner + '" stroke="none"/></g>'
+    +   '<g class="ear ear-b"><path d="M53 26C46 18 35 14.5 26.5 15c1.5 8 9 16.5 19.5 19z" fill="' + ear + '"/>'
+    +     '<path d="M48.5 27.5C43 22.5 36.5 19.5 31 18.8c2 5.6 7.4 10.4 13.8 12.4z" fill="' + inner + '" stroke="none"/></g>'
+    +   '<g class="ear ear-f"><path d="M60 26C59 17 62.5 9.5 67.5 5.5c4.5 4 7.5 11.5 6.5 20.5z" fill="' + ear + '"/></g>'
     +   '<path d="M38 46c0-15 11-25 27-25 15 0 26 10 26 24 0 13-10 21-25 21-17 0-28-7-28-20z" fill="#fff"/>'
     +   '<path d="M90 43l4-1M90.5 47l4 .5" stroke-width="1.5"/>'
     +   '<g class="cheek" fill="#f8bdab" stroke="none" opacity=".9"><circle cx="61" cy="54" r="6"/><circle cx="87" cy="51.5" r="3.8"/></g>'
