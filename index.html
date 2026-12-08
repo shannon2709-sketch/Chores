@@ -4,73 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Chores">
-<meta name="theme-color" content="#0e0e12">
+<meta name="theme-color" content="#fdf1ea">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <title>Chores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap">
 <style>
+/* Styled after the app icon: cream ground, chocolate outlines,
+   blush pink, bubble aqua, sponge yellow, sunny peach, broom sand. */
 :root {
-  --bg: #0e0e12;
-  --surface: #14141a;
-  --surface2: #1c1c24;
-  --border: #22222e;
-  --border2: #2e2e3c;
-  --text: #e8e4de;
-  --muted: #4a4860;
-  --dim: #28263a;
-  --accent: #c4a882;
+  --bg: #fdf1ea;
+  --card: #fffaf6;
+  --ink: #5a3726;
+  --line: #6b4330;
+  --muted: #9a7663;
+  --soft: #f3e0d4;
+  --pink: #f7b9b6;
+  --aqua: #a8dedf;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; background: var(--bg); }
-body { font-family: -apple-system, 'SF Pro Text', sans-serif; color: var(--text); font-size: 15px; }
+body { font-family: 'Nunito', ui-rounded, -apple-system, 'SF Pro Rounded', sans-serif; color: var(--ink); font-size: 16px; font-weight: 600; }
+button { font-family: inherit; }
 #app { display: flex; flex-direction: column; height: 100%; padding-top: var(--safe-top); }
-#header { padding: 16px 20px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-#header h1 { font-size: 26px; font-weight: 200; letter-spacing: -0.02em; }
-#header h1 span { color: var(--accent); font-style: italic; }
-#header p { font-size: 11px; color: var(--muted); margin-top: 3px; }
-#scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-#sec-header { padding: 16px 20px 8px; display: flex; justify-content: space-between; align-items: flex-start; }
+
+#header { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px; flex-shrink: 0; overflow: hidden; }
+#header::before, #header::after { content: ''; position: absolute; border: 2.5px solid var(--line); border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff 0 18%, var(--aqua) 22%); }
+#header::before { width: 26px; height: 26px; right: 26px; top: 12px; }
+#header::after { width: 15px; height: 15px; right: 62px; top: 38px; }
+.logo { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 2.5px solid var(--line); box-shadow: 0 3px 0 var(--line); background: var(--card); }
+.logo img { width: 100%; height: 100%; display: block; transform: scale(1.09); }
+#header h1 { font-size: 32px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; }
+#header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+#scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+#sec-header { padding: 6px 20px 8px; display: flex; justify-content: space-between; align-items: center; }
 #sec-info { flex: 1; }
-#sec-title { font-size: 22px; font-weight: 300; }
-#sec-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-#reset-btn { font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--border2); border-radius: 20px; padding: 6px 14px; cursor: pointer; font-family: inherit; flex-shrink: 0; margin-left: 12px; margin-top: 2px; }
-#reset-btn:active { background: var(--surface2); }
-#callout { margin: 8px 16px 0; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #5a5870; line-height: 1.65; }
-#prog-wrap { padding: 14px 20px 6px; }
-#prog-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-#prog-track { height: 3px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
-#prog-bar { height: 100%; border-radius: 3px; transition: width 0.3s ease; width: 0%; }
-.group-day { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 22px 20px 10px; border-bottom: 1px solid; margin-bottom: 4px; }
-.group-name { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); padding: 16px 20px 4px; }
-.chore { display: flex; align-items: flex-start; gap: 13px; padding: 13px 20px; border-bottom: 1px solid var(--border); cursor: pointer; }
-.chore:active { background: var(--surface2); }
-.chore.done .chore-text { text-decoration: line-through; color: var(--dim); }
-.chore.done .chore-note { color: var(--border2); }
-.chk { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border2); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+#sec-title { font-size: 24px; font-weight: 800; line-height: 1.15; }
+#sec-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+#reset-btn { font-size: 14px; font-weight: 800; color: var(--ink); background: var(--card); border: 2.5px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; flex-shrink: 0; margin-left: 12px; box-shadow: 0 3px 0 var(--line); }
+#reset-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line); }
+
+#callout { margin: 8px 16px 0; border: 2.5px solid var(--line); border-radius: 20px; padding: 12px 16px; font-size: 14px; color: var(--ink); line-height: 1.55; font-weight: 600; }
+
+#prog-wrap { padding: 16px 20px 6px; }
+#prog-labels { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 7px; }
+#prog-track { height: 16px; background: var(--card); border: 2.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+#prog-bar { height: 100%; border-radius: 999px; transition: width 0.35s ease; width: 0%; background-image: radial-gradient(circle at 50% 35%, rgba(255,255,255,.55) 0 2px, transparent 3px); background-size: 14px 100%; }
+
+.group-day { display: inline-block; font-size: 15px; font-weight: 900; margin: 22px 16px 4px; padding: 6px 16px; border: 2.5px solid var(--line); border-radius: 999px; box-shadow: 0 3px 0 var(--line); }
+.group-name { font-size: 14px; font-weight: 800; color: var(--muted); padding: 18px 22px 8px; }
+
+.chore { display: flex; align-items: flex-start; gap: 13px; margin: 0 16px 10px; padding: 13px 14px; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 var(--line); cursor: pointer; transition: transform .1s, box-shadow .1s, background .15s; }
+.chore:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line); }
+.chore.done { background: var(--soft); }
+.chore.done .chore-text { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
+.chore.done .chore-note { color: #b89d8e; }
+.chk { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--line); background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
 .chk svg { display: none; }
 .chk.on svg { display: block; }
-.chore-text { font-size: 15px; line-height: 1.4; }
-.chore-note { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; font-style: italic; }
-#list-bottom { height: 16px; }
-#nav { flex-shrink: 0; background: var(--surface); border-top: 1px solid var(--border); padding-bottom: var(--safe-bot); display: flex; }
-.nav-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 2px 8px; cursor: pointer; gap: 4px; border: none; background: none; }
-.nav-tab:active { background: var(--surface2); }
-.nav-dot { width: 8px; height: 8px; border-radius: 50%; opacity: 0.3; transition: all 0.2s; }
-.nav-tab.active .nav-dot { opacity: 1; transform: scale(1.25); }
-.nav-label { font-size: 10px; color: var(--muted); letter-spacing: 0.04em; font-family: inherit; }
-.nav-tab.active .nav-label { color: var(--text); }
-.nav-pct { font-size: 9px; color: var(--muted); font-family: inherit; }
+.chore-text { font-size: 16px; font-weight: 700; line-height: 1.4; padding-top: 1px; }
+.chore-note { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.5; font-weight: 600; }
+#list-bottom { height: 12px; }
+
+#nav { flex-shrink: 0; background: var(--card); border-top: 2.5px solid var(--line); padding: 4px 6px var(--safe-bot); display: flex; }
+.nav-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 2px 8px; cursor: pointer; gap: 4px; border: none; background: none; border-radius: 16px; min-height: 56px; }
+.nav-tab:active { background: var(--soft); }
+.nav-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); opacity: 0.45; transition: all 0.2s; }
+.nav-tab.active .nav-dot { opacity: 1; transform: scale(1.3); }
+.nav-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.nav-tab.active .nav-label { color: var(--ink); font-weight: 900; }
+.nav-pct { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div id="app">
   <div id="header">
-    <h1>Chores</h1>
-    <p>Complete sequence · start to finish</p>
+    <div class="logo"><img src="icon.png" alt=""></div>
+    <div>
+      <h1>Chores</h1>
+      <p>Complete sequence · start to finish</p>
+    </div>
   </div>
   <div id="scroll">
     <div id="sec-header">
@@ -91,7 +113,7 @@ body { font-family: -apple-system, 'SF Pro Text', sans-serif; color: var(--text)
   <div id="nav"></div>
 </div>
 <script>
-var COLORS = {green:'#7ec8a0',blue:'#7ab4d4',yellow:'#d4b87a',orange:'#d4956a',brown:'#c4a882',grey:'#9a9aaa'};
+var COLORS = {green:'#f7b9b6',blue:'#a8dedf',yellow:'#f7d98d',orange:'#f6bf8a',brown:'#e9caa2',grey:'#e9caa2'};
 var data = [
 {id:'daily',label:'Daily',color:'green',title:'Daily Habits',meta:'10-15 min / every day',
 callout:'Same order every day - no decisions, just automatic. These habits keep the home from drifting between weekly resets.',
@@ -545,7 +567,7 @@ function render(){
   document.getElementById('sec-meta').textContent = sec.meta;
 
   var ca = document.getElementById('callout');
-  if(sec.callout){ ca.textContent=sec.callout; ca.style.display='block'; ca.style.borderLeftColor=col; }
+  if(sec.callout){ ca.textContent=sec.callout; ca.style.display='block'; ca.style.background=col+'55'; }
   else { ca.style.display='none'; }
 
   document.getElementById('prog-text').textContent = dn+' of '+tot+' done';
@@ -570,7 +592,7 @@ function render(){
     if(g.name){
       if(g.name.startsWith('--')){
         var lbl = g.name.replace(/^--\s*/,'').replace(/\s*--$/,'');
-        html += '<div class="group-day" style="color:'+col+';border-color:'+col+'44">'+lbl+'</div>';
+        html += '<div class="group-day" style="background:'+col+'">'+lbl.charAt(0)+lbl.slice(1).toLowerCase()+'</div>';
       } else {
         html += '<div class="group-name">'+g.name+'</div>';
       }
@@ -578,7 +600,7 @@ function render(){
     g.items.forEach(function(item,ii){
       var k=key(gi,ii), isDone=!!checked[active][k];
       html += '<div class="chore'+(isDone?' done':'')+'" onclick="tog(\''+gi+'\',\''+ii+'\')">'
-        +'<div class="chk'+(isDone?' on':'')+'" style="'+(isDone?'background:'+col+';border-color:'+col:'')+'"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0e0e12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+        +'<div class="chk'+(isDone?' on':'')+'" style="'+(isDone?'background:'+col:'')+'"><svg width="13" height="11" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#5a3726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
         +'<div style="flex:1"><div class="chore-text">'+item.t+'</div>'+(item.n?'<div class="chore-note">'+item.n+'</div>':'')+'</div>'
         +'</div>';
     });
