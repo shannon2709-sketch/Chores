@@ -90,7 +90,7 @@ button { font-family: inherit; }
 @keyframes bump { 40% { transform: scale(1.15) rotate(-4deg); } }
 
 #bunny-layer { position: fixed; left: 0; right: 0; top: 0; bottom: 72px; pointer-events: none; overflow: hidden; z-index: 20; }
-.bun { position: absolute; left: 0; bottom: 4px; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 2px 2px rgba(201,133,128,.25)); }
+.bun { position: absolute; left: 0; bottom: 1px; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 2px 2px rgba(201,133,128,.25)); }
 .bun-face, .bun-body { transform-origin: 50% 100%; }
 .bun-body { transition: transform .45s ease; }
 .bun svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -740,7 +740,6 @@ function bunnySVG(isMax) {
     + '<path d="M38 46c0-15 11-25 27-25 15 0 26 10 26 24 0 13-10 21-25 21-17 0-28-7-28-20z" fill="#000" transform="translate(64.5 44) scale(.94 .93) translate(-64.5 -44)"/></mask></defs>'
     + '<g stroke="' + O + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'
     + '<circle cx="9" cy="67" r="6.5" fill="#fff"/>'
-    + '<ellipse cx="25" cy="83.5" rx="9" ry="4.2" fill="#fff"/>'
     + '<path d="M14 72C10 58 22 49 40 49c14 0 24 6 28 16 4 10-4 21-22 21-16 0-29-4-32-14z" fill="#fff"/>'
     + '<g class="head">'
     +   '<path d="M38 46c0-15 11-25 27-25 15 0 26 10 26 24 0 13-10 21-25 21-17 0-28-7-28-20z" fill="#fff"/>'
@@ -764,7 +763,6 @@ function bunnySVG(isMax) {
     +   '<path d="M58 72Q65 73 70.5 66.5" stroke="' + O + '" stroke-width="11"/>'
     +   '<path d="M53.5 72L58 72Q65 73 70.5 66.5" stroke="#fff" stroke-width="6.6"/>'
     + '</g>'
-    + '<ellipse cx="55" cy="84.5" rx="5" ry="3.5" fill="#fff"/><ellipse cx="65.5" cy="84" rx="4.6" ry="3.3" fill="#fff"/>'
     + '</g></svg>';
 }
 
