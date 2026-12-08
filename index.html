@@ -119,12 +119,12 @@ button { font-family: inherit; }
 @keyframes twf { 50% { transform: rotate(-14deg); } }
 @keyframes twb { 50% { transform: rotate(12deg); } }
 @keyframes chew { 50% { transform: rotate(10deg) translateY(2px); } }
-@keyframes hop { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 40% { transform: translateY(-16px) scale(.96, 1.05) rotate(-5deg); } 70% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 40% { transform: translateY(-12px) scale(.96, 1.05) rotate(-5deg); } 70% { transform: translateY(-6px) rotate(2deg); } }
 @keyframes run { 0%, 100% { transform: translateY(0) scale(1.06, .94); } 45% { transform: translateY(-10px) scale(.94, 1.06) rotate(-7deg); } }
-@keyframes binky { 0% { transform: none; } 15% { transform: translateY(4px) scale(1.08, .9); } 45% { transform: translateY(-58px) rotate(-22deg) scale(.95, 1.05); } 62% { transform: translateY(-62px) rotate(16deg) skewX(-10deg); } 85% { transform: translateY(-6px) rotate(-4deg); } 100% { transform: none; } }
+@keyframes binky { 0% { transform: none; } 15% { transform: translateY(4px) scale(1.08, .9); } 45% { transform: translateY(-44px) rotate(-22deg) scale(.95, 1.05); } 62% { transform: translateY(-48px) rotate(16deg) skewX(-10deg); } 85% { transform: translateY(-6px) rotate(-4deg); } 100% { transform: none; } }
 @keyframes boing { 0%, 100% { transform: none; } 50% { transform: translateY(-20px) scale(.96, 1.05); } }
 
-.treat { position: absolute; bottom: 4px; width: 32px; height: 32px; transform-origin: 50% 100%; transition: transform .25s ease; }
+.treat { position: absolute; bottom: 4px; width: 24px; height: 24px; transform-origin: 50% 100%; transition: transform .25s ease; }
 .treat svg { width: 100%; height: 100%; display: block; }
 .fx { position: absolute; pointer-events: none; transform: translate(-50%, -50%); animation: floatUp 1.4s ease-out forwards; }
 .fx.long { animation-duration: 2.6s; }
@@ -729,27 +729,26 @@ const STAR = c => '<svg viewBox="0 0 24 24"><path d="M12 2c.8 5.2 4.8 9.2 10 10-
 const ZZZ = '<svg viewBox="0 0 24 24"><path d="M6 6h9L6 18h10" fill="none" stroke="' + L + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function bunnySVG(isMax) {
-  const ear = isMax ? '#c8c1be' : '#fff';
-  const inner = isMax ? '#e9bcb9' : '#f9c6c6';
-  const dots = isMax ? '<g fill="#8f8683"><circle cx="99.5" cy="51.5" r="1.4"/><circle cx="103" cy="54" r="1.4"/><circle cx="106.5" cy="52.6" r="1.4"/></g>' : '';
-  return '<svg viewBox="0 -16 122 116"><g stroke="' + L + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'
-    + '<circle cx="16" cy="58" r="9.5" fill="#fff"/>'
-    + '<ellipse cx="36" cy="89" rx="16" ry="6.5" fill="#fff"/>'
-    + '<ellipse cx="50" cy="64" rx="35" ry="26" fill="#fff"/>'
-    + '<path d="M26 66q4-15 20-15" fill="none" stroke-width="2.4" opacity=".55"/>'
-    + '<ellipse cx="75" cy="88.5" rx="9.5" ry="6" fill="#fff"/>'
+  const ear = isMax ? '#cfc8c5' : '#fff';
+  const inner = isMax ? '#efc3c3' : '#fbcfd0';
+  const dots = isMax ? '<g fill="#b4aba8" stroke="none"><circle cx="78" cy="50.6" r=".95"/><circle cx="80.4" cy="52" r=".95"/><circle cx="77.6" cy="53.4" r=".95"/></g>' : '';
+  return '<svg viewBox="0 -8 96 98"><g stroke="' + L + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'
+    + '<circle cx="13" cy="60" r="7.5" fill="#fff"/>'
+    + '<ellipse cx="29" cy="83" rx="11.5" ry="5.2" fill="#fff"/>'
+    + '<ellipse cx="37" cy="64" rx="26" ry="21" fill="#fff"/>'
+    + '<ellipse cx="57" cy="83.5" rx="7" ry="4.8" fill="#fff"/>'
     + '<g class="head">'
-    +   '<g class="ear ear-b"><ellipse cx="73" cy="12" rx="7.5" ry="20" fill="' + ear + '" transform="rotate(-30 73 30)"/></g>'
-    +   '<circle cx="86" cy="44" r="22.5" fill="#fff"/>'
-    +   '<g class="ear ear-f"><ellipse cx="86" cy="10" rx="8.5" ry="21" fill="' + ear + '" transform="rotate(-14 86 30)"/>'
-    +     '<ellipse cx="86.5" cy="12" rx="3.6" ry="13" fill="' + inner + '" stroke="none" transform="rotate(-14 86 30)"/></g>'
-    +   '<ellipse class="cheek" cx="91" cy="53" rx="6" ry="3.8" fill="#f9c2c2" stroke="none"/>'
-    +   '<g class="eye"><circle cx="94" cy="40" r="4.8" fill="#d8324a" stroke-width="2"/><circle cx="95.7" cy="38.3" r="1.5" fill="#fff" stroke="none"/></g>'
-    +   '<path class="joy-eye" d="M89 42q5-7 10 0" fill="none" stroke-width="2.6"/>'
-    +   '<g class="nose"><path d="M104.5 44.5q4 0 3.2 3-.8 2.3-3.2 2.3t-3.2-2.3q-.8-3 3.2-3z" fill="#f39aa6" stroke-width="2"/></g>'
+    +   '<g class="ear ear-b"><path d="M47 30C40 18 40 4 46 1c6-2 9 10 8 26z" fill="' + ear + '"/></g>'
+    +   '<g class="ear ear-f"><path d="M58 28C54 15 56 1 63 0c7 0 7 13 3 28z" fill="' + ear + '"/>'
+    +     '<path d="M60 25c-2-8-1-17 3-19 3 1 3 10 1 19z" fill="' + inner + '" stroke="none"/></g>'
+    +   '<ellipse cx="62" cy="47" rx="25" ry="22.5" fill="#fff"/>'
+    +   '<ellipse class="cheek" cx="73" cy="57" rx="5.6" ry="3.4" fill="#f9bcc2" stroke="none"/>'
+    +   '<g class="eye"><ellipse cx="69.5" cy="47" rx="4.6" ry="5.6" fill="#9c2340" stroke="none"/>'
+    +     '<circle cx="71.1" cy="44.6" r="2.1" fill="#fff" stroke="none"/><circle cx="68.2" cy="49.4" r="1" fill="#fff" stroke="none"/></g>'
+    +   '<path class="joy-eye" d="M65.4 48.4q4.1-5.6 8.2 0" fill="none" stroke-width="2.4"/>'
+    +   '<g class="nose"><path d="M84.2 49.2q2.6 0 2 2.1-.6 1.6-2 1.6t-2-1.6q-.6-2.1 2-2.1z" fill="#f4a0ab" stroke-width="1.6"/></g>'
     +   dots
-    +   '<path d="M104.5 50q-.5 4-4.5 4.5" fill="none" stroke-width="2"/>'
-    +   '<path d="M106 49.5l11-3M106 51l11 2" stroke-width="1.4" opacity=".6"/>'
+    +   '<path d="M81.2 55.2q1.5 1.8 3 0q1.5 1.8 3 0" fill="none" stroke-width="1.8"/>'
     + '</g></g></svg>';
 }
 
@@ -831,7 +830,7 @@ function makeBun(name, isMax) {
   el.className = 'bun ' + name;
   el.innerHTML = '<div class="bun-face"><div class="bun-body">' + bunnySVG(isMax) + '</div></div>';
   layer.appendChild(el);
-  const b = { name, el, face: el.firstChild, body: el.firstChild.firstChild, w: isMax ? 116 : 94, x: -300, dir: 1 };
+  const b = { name, el, face: el.firstChild, body: el.firstChild.firstChild, w: isMax ? 78 : 64, x: -300, dir: 1 };
   el.style.width = b.w + 'px';
   place(b, -300);
   el.addEventListener('click', () => pet(b));
@@ -946,14 +945,14 @@ async function sniff(w) {
   await arrive(w, c);
   for (const b of c) {
     mood(b, 'sniff', true);
-    const a = b.body.animate([{ transform: 'none' }, { transform: 'translateY(-4px) scale(1.75)' }], { duration: 750, easing: 'ease-out', fill: 'forwards' });
+    const a = b.body.animate([{ transform: 'none' }, { transform: 'translateY(-4px) scale(1.6)' }], { duration: 750, easing: 'ease-out', fill: 'forwards' });
     await w(sleep(500));
     say(b, 'sniff sniff');
     await w(sleep(1500));
     mood(b, 'sniff', false); mood(b, 'joy', true);
     hearts(b, 2);
     await w(sleep(700));
-    const back = b.body.animate([{ transform: 'translateY(-4px) scale(1.75)' }, { transform: 'none' }], { duration: 550, easing: 'ease-in-out' });
+    const back = b.body.animate([{ transform: 'translateY(-4px) scale(1.6)' }, { transform: 'none' }], { duration: 550, easing: 'ease-in-out' });
     await w(back.finished.catch(() => {}));
     a.cancel();
     mood(b, 'joy', false);
@@ -1011,7 +1010,7 @@ function pet(b) {
 function dropTreat(t, cx) {
   const d = document.createElement('div');
   d.className = 'treat';
-  d.style.left = (cx - 16) + 'px';
+  d.style.left = (cx - 12) + 'px';
   d.innerHTML = t.svg;
   layer.appendChild(d);
   d.animate([{ transform: 'translateY(-160px) rotate(-30deg)', opacity: 0 }, { transform: 'translateY(0) rotate(0)', opacity: 1, offset: .7 },
@@ -1025,7 +1024,7 @@ function crumbs(t, el, n) {
 async function feed(w, t) {
   const cx = W() / 2;
   enter(max, -1); enter(ruby, 1);
-  const mx = cx - 26 - max.w * .88, rx = cx + 26 - ruby.w * .12;
+  const mx = cx - 20 - max.w * .88, rx = cx + 20 - ruby.w * .12;
   await w(Promise.all([moveTo(max, mx, 230), sleep(160).then(() => moveTo(ruby, rx, 230))]));
   face(max, 1); face(ruby, -1);
   if (t.tier >= 2) BOTH.forEach(b => mood(b, 'wiggle', true));
